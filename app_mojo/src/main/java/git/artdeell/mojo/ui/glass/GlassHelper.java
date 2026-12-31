@@ -5,9 +5,14 @@ import android.app.Dialog;
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
+import android.os.PowerManager;
+import android.view.Display;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.view.Window;
+import android.view.WindowManager;
 import android.view.animation.DecelerateInterpolator;
 import android.widget.Button;
 import android.widget.ImageButton;
@@ -28,10 +33,59 @@ public final class GlassHelper {
 
     private GlassHelper() {}
 
+    private static final DecelerateInterpolator PRESS_INTERPOLATOR = new DecelerateInterpolator(2f);
+
     public static void apply(@NonNull Activity activity) {
+        // Refresh the device quality tier (follows Battery Saver / low-RAM) and ask for the
+        // highest display refresh rate available at the current resolution so animations and
+        // scrolling run at 90/120 Hz instead of being capped to 60 Hz.
+        GlassQuality.refresh(activity);
+        enableHighRefreshRate(activity);
         View root = activity.findViewById(android.R.id.content);
         if (root == null) return;
         applyTo(root, activity);
+    }
+
+    /**
+     * Requests the highest supported display mode for this activity's window.
+     * Best-effort: silently ignored on devices/ROMs that do not honour the hint.
+     */
+    @SuppressWarnings("deprecation")
+    public static void enableHighRefreshRate(@NonNull Activity activity) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.M) return;
+        Window window = activity.getWindow();
+        if (window == null) return;
+        try {
+            PowerManager pm = (PowerManager) activity.getSystemService(Context.POWER_SERVICE);
+            if (pm != null && pm.isPowerSaveMode()) return;
+
+            Display display = window.getWindowManager().getDefaultDisplay();
+            Display.Mode current = display.getMode();
+            Display.Mode best = current;
+            float bestRate = current.getRefreshRate();
+            int w = current.getPhysicalWidth();
+            int h = current.getPhysicalHeight();
+            for (Display.Mode mode : display.getSupportedModes()) {
+                if (mode.getPhysicalWidth() == w && mode.getPhysicalHeight() == h
+                        && mode.getRefreshRate() > bestRate + 0.01f) {
+                    best = mode;
+                    bestRate = mode.getRefreshRate();
+                }
+            }
+            WindowManager.LayoutParams lp = window.getAttributes();
+            boolean changed = false;
+            if (lp.preferredDisplayModeId != best.getModeId()) {
+                lp.preferredDisplayModeId = best.getModeId();
+                changed = true;
+            }
+            if (Math.abs(lp.preferredRefreshRate - bestRate) > 0.01f) {
+                lp.preferredRefreshRate = bestRate;
+                changed = true;
+            }
+            if (changed) window.setAttributes(lp);
+        } catch (Throwable ignored) {
+            // Keep the system default refresh rate if the device rejects the request.
+        }
     }
 
     public static void applyTo(@NonNull View root) {
@@ -105,17 +159,19 @@ public final class GlassHelper {
                 switch (event.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
                         v.animate().cancel();
-                        v.animate().scaleX(0.97f).scaleY(0.97f)
+                        v.animate().scaleX(0.97f).scaleY(0.97f).alpha(0.94f)
                                 .setDuration(90)
-                                .setInterpolator(new DecelerateInterpolator())
+                                .setInterpolator(PRESS_INTERPOLATOR)
+                                .withLayer()
                                 .start();
                         break;
                     case MotionEvent.ACTION_UP:
                     case MotionEvent.ACTION_CANCEL:
                         v.animate().cancel();
-                        v.animate().scaleX(1f).scaleY(1f)
+                        v.animate().scaleX(1f).scaleY(1f).alpha(1f)
                                 .setDuration(180)
-                                .setInterpolator(new DecelerateInterpolator())
+                                .setInterpolator(PRESS_INTERPOLATOR)
+                                .withLayer()
                                 .start();
                         break;
                     default:

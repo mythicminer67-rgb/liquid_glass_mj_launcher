@@ -3,7 +3,6 @@ package git.artdeell.mojo.ui.glass;
 import android.content.Context;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
-import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
 import android.graphics.Paint;
@@ -13,6 +12,7 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.util.DisplayMetrics;
 
 import androidx.annotation.NonNull;
@@ -20,8 +20,16 @@ import androidx.annotation.Nullable;
 
 /**
  * MJ Liquid Glass frosted surface.
- * Samples the blurred ambient backdrop at the exact on-screen position of its host view,
- * then layers a translucent tint, refraction gradient, inner top highlight and edge light.
+ *
+ * <p>Quality tiers (see {@link GlassQuality}):
+ * <ul>
+ *     <li>FULL (Android 13+): AGSL lens refraction with chromatic dispersion over the cached
+ *     blurred backdrop, then tint, specular sheen, top light and edge stroke.</li>
+ *     <li>BLUR: direct blurred backdrop sampling + tint/sheen/stroke.</li>
+ *     <li>LITE (low-RAM, Battery Saver, old API): gradients only, zero backdrop sampling.</li>
+ * </ul>
+ * All paints, gradients and paths are cached on bounds change; draw() performs no allocations,
+ * which keeps glass surfaces cheap at 90/120 Hz.</p>
  */
 public class GlassDrawable extends Drawable {
     public enum Variant {
@@ -37,6 +45,8 @@ public class GlassDrawable extends Drawable {
     private final Paint mBasePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mOverlayPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mStrokePaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mTopLightPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
+    private final Paint mGlowPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Path mClipPath = new Path();
     private final RectF mRectF = new RectF();
     private final Rect mSrc = new Rect();
@@ -49,6 +59,9 @@ public class GlassDrawable extends Drawable {
     private float mExtraDim = 0f;
     private int mAlpha = 255;
 
+    private GlassLensEffect mLensEffect;
+    private boolean mLensChecked;
+
     public GlassDrawable(@NonNull Context context, @NonNull Variant variant) {
         this(context, variant, defaultCornerDp(variant));
     }
@@ -58,6 +71,11 @@ public class GlassDrawable extends Drawable {
         mVariant = variant;
         mCornerDp = cornerDp;
         mMetrics = mContext.getResources().getDisplayMetrics();
+        mStrokePaint.setStyle(Paint.Style.STROKE);
+        mStrokePaint.setStrokeWidth(Math.max(1f, mMetrics.density));
+        mGlowPaint.setStyle(Paint.Style.STROKE);
+        mGlowPaint.setStrokeWidth(2f * mMetrics.density);
+        mGlowPaint.setColor(0x3B8AE8FF);
     }
 
     private static float defaultCornerDp(Variant variant) {
@@ -71,6 +89,10 @@ public class GlassDrawable extends Drawable {
     }
 
     public void setScreenPosition(int x, int y, int screenWidth, int screenHeight) {
+        if (mScreenX == x && mScreenY == y
+                && mScreenWidth == screenWidth && mScreenHeight == screenHeight) {
+            return;
+        }
         mScreenX = x;
         mScreenY = y;
         mScreenWidth = screenWidth;
@@ -80,6 +102,7 @@ public class GlassDrawable extends Drawable {
 
     /** Optional extra darkening for nested surfaces (0..1). */
     public void setExtraDim(float dim) {
+        if (mExtraDim == dim) return;
         mExtraDim = dim;
         invalidateSelf();
     }
@@ -91,8 +114,6 @@ public class GlassDrawable extends Drawable {
         mClipPath.reset();
         mClipPath.addRoundRect(mRectF, radius, radius, Path.Direction.CW);
 
-        float w = bounds.width();
-        float h = bounds.height();
         int tint = tintColor();
 
         // Frosted body: dark translucent glass with subtle diagonal refraction
@@ -112,11 +133,13 @@ public class GlassDrawable extends Drawable {
         mStrokePaint.setShader(new LinearGradient(bounds.left, bounds.top, bounds.left, bounds.bottom,
                 new int[]{0x5AFFFFFF, 0x2CFFFFFF, 0x1EFFFFFF},
                 new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
-        mStrokePaint.setStyle(Paint.Style.STROKE);
-        mStrokePaint.setStrokeWidth(Math.max(1f, mMetrics.density));
 
-        // Keep dimensions referenced for clarity of gradient geometry
-        if (w <= 0 || h <= 0) return;
+        // Soft top edge light line — cached with the bounds instead of recreated per frame
+        mTopLightPaint.setShader(new LinearGradient(bounds.left, bounds.top, bounds.right, bounds.top,
+                new int[]{0x00000000, 0x45FFFFFF, 0x14FFFFFF, 0x00000000},
+                new float[]{0f, 0.28f, 0.72f, 1f}, Shader.TileMode.CLAMP));
+
+        if (bounds.width() <= 0 || bounds.height() <= 0) return;
         invalidateSelf();
     }
 
@@ -146,63 +169,93 @@ public class GlassDrawable extends Drawable {
         return (al << 24) | (r << 16) | (g << 8) | bl;
     }
 
+    private GlassLensEffect getLensEffect() {
+        if (!mLensChecked) {
+            mLensChecked = true;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                try {
+                    AgslLensEffect effect = new AgslLensEffect();
+                    if (effect.isValid()) mLensEffect = effect;
+                } catch (Throwable t) {
+                    mLensEffect = null;
+                }
+            }
+        }
+        return mLensEffect;
+    }
+
     @Override
     public void draw(@NonNull Canvas canvas) {
         Rect bounds = getBounds();
         if (bounds.isEmpty()) return;
 
-        int alpha = getAlpha();
+        final int alpha = mAlpha;
         if (alpha <= 0) return;
+
+        final GlassQuality quality = GlassQuality.get();
+        final float density = mMetrics.density;
+        boolean drewBackdrop = false;
 
         canvas.save();
         canvas.clipPath(mClipPath);
 
-        // 1. Real blurred backdrop sampled at this view's screen position
-        int sw = mScreenWidth > 0 ? mScreenWidth : bounds.width();
-        int sh = mScreenHeight > 0 ? mScreenHeight : bounds.height();
-        Bitmap backdrop = GlassBackdrop.getInstance(mContext).getBlurred(mContext, sw, sh);
-        if (backdrop != null) {
-            float sx = backdrop.getWidth() / (float) sw;
-            float sy = backdrop.getHeight() / (float) sh;
-            int left = clamp((int) (mScreenX * sx), 0, backdrop.getWidth() - 1);
-            int top = clamp((int) (mScreenY * sy), 0, backdrop.getHeight() - 1);
-            int right = clamp(left + Math.max(1, (int) (bounds.width() * sx)), left + 1, backdrop.getWidth());
-            int bottom = clamp(top + Math.max(1, (int) (bounds.height() * sy)), top + 1, backdrop.getHeight());
-            mSrc.set(left, top, right, bottom);
-            mDst.set(bounds);
-            mBitmapPaint.setAlpha(alpha);
-            canvas.drawBitmap(backdrop, mSrc, mDst, mBitmapPaint);
+        if (quality != GlassQuality.LITE) {
+            int sw = mScreenWidth > 0 ? mScreenWidth : bounds.width();
+            int sh = mScreenHeight > 0 ? mScreenHeight : bounds.height();
+            Bitmap backdrop = GlassBackdrop.getInstance(mContext).getBlurred(mContext, sw, sh);
+            if (backdrop != null) {
+                if (quality == GlassQuality.FULL) {
+                    GlassLensEffect lens = getLensEffect();
+                    if (lens != null) {
+                        float minDim = Math.min(bounds.width(), bounds.height());
+                        float lensHeight = Math.min(14f * density, minDim * 0.30f);
+                        float lensAmount = Math.min(18f * density, minDim * 0.38f);
+                        boolean rim = mVariant == Variant.PANEL || mVariant == Variant.CARD
+                                || mVariant == Variant.PRIMARY;
+                        drewBackdrop = lens.draw(canvas, bounds, backdrop,
+                                mScreenX, mScreenY, sw, sh,
+                                mCornerDp * density, alpha,
+                                lensHeight, lensAmount, rim, rim, 1.15f);
+                    }
+                }
+                if (!drewBackdrop) {
+                    float sx = backdrop.getWidth() / (float) sw;
+                    float sy = backdrop.getHeight() / (float) sh;
+                    int left = clamp((int) (mScreenX * sx), 0, backdrop.getWidth() - 1);
+                    int top = clamp((int) (mScreenY * sy), 0, backdrop.getHeight() - 1);
+                    int right = clamp(left + Math.max(1, (int) (bounds.width() * sx)), left + 1, backdrop.getWidth());
+                    int bottom = clamp(top + Math.max(1, (int) (bounds.height() * sy)), top + 1, backdrop.getHeight());
+                    mSrc.set(left, top, right, bottom);
+                    mDst.set(bounds);
+                    mBitmapPaint.setAlpha(alpha);
+                    canvas.drawBitmap(backdrop, mSrc, mDst, mBitmapPaint);
+                }
+            }
         }
-        // Translucent dark glass tint layered over the blurred backdrop
+
+        // Translucent dark glass tint layered over the (refracted) backdrop
         mBasePaint.setAlpha(alpha);
         canvas.drawRect(bounds, mBasePaint);
 
-        // 2. Inner highlight & refraction sheen
+        // Inner highlight & refraction sheen
         mOverlayPaint.setAlpha(alpha);
         canvas.drawRect(bounds, mOverlayPaint);
 
-        // 3. Soft top edge light line
-        Paint topLight = new Paint(Paint.ANTI_ALIAS_FLAG);
-        topLight.setShader(new LinearGradient(bounds.left, bounds.top, bounds.right, bounds.top,
-                new int[]{0x00000000, 0x45FFFFFF, 0x14FFFFFF, 0x00000000},
-                new float[]{0f, 0.28f, 0.72f, 1f}, Shader.TileMode.CLAMP));
-        topLight.setAlpha(alpha);
-        canvas.drawRect(bounds.left, bounds.top + 1, bounds.right, bounds.top + 2 * mMetrics.density, topLight);
+        // Soft top edge light line
+        mTopLightPaint.setAlpha(alpha);
+        canvas.drawRect(bounds.left, bounds.top + 1,
+                bounds.right, bounds.top + 2 * density, mTopLightPaint);
 
         canvas.restore();
 
-        // 4. Outer edge stroke
+        // Outer edge stroke
         mStrokePaint.setAlpha(alpha);
         canvas.drawPath(mClipPath, mStrokePaint);
 
         if (mVariant == Variant.PRIMARY) {
             // Subtle luminous rim for the primary action
-            Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
-            glow.setStyle(Paint.Style.STROKE);
-            glow.setColor(0x3B8AE8FF);
-            glow.setStrokeWidth(2f * mMetrics.density);
-            glow.setAlpha(alpha);
-            canvas.drawPath(mClipPath, glow);
+            mGlowPaint.setAlpha(alpha);
+            canvas.drawPath(mClipPath, mGlowPaint);
         }
     }
 
@@ -225,8 +278,10 @@ public class GlassDrawable extends Drawable {
 
     @Override
     public void setColorFilter(@Nullable ColorFilter colorFilter) {
+        if (mBasePaint.getColorFilter() == colorFilter) return;
         mBasePaint.setColorFilter(colorFilter);
         mOverlayPaint.setColorFilter(colorFilter);
+        mTopLightPaint.setColorFilter(colorFilter);
         invalidateSelf();
     }
 
