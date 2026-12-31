@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MJ Liquid Glass: glass settings card row -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:enterFadeDuration="120"
+    android:exitFadeDuration="200">
+    <item android:state_pressed="true" android:drawable="@drawable/glass_preference_pressed" />
+    <item android:state_focused="true" android:drawable="@drawable/glass_preference_pressed" />
+    <item android:drawable="@drawable/glass_preference_normal" />
+</selector>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MJ Liquid Glass: deep atmospheric gradient backdrop (XML fallback / window background) -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="135"
+                android:centerColor="#0C1428"
+                android:endColor="#070B17"
+                android:startColor="#121B36" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="315"
+                android:centerColor="#00121E38"
+                android:endColor="#1A254C22"
+                android:startColor="#140E2D2E" />
+        </shape>
+    </item>
+</layer-list>

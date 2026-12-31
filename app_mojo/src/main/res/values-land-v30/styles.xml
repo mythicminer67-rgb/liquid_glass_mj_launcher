@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Landscape + API 30+ edge-to-edge with MJ Liquid Glass -->
+<resources>
+    <style name="MojoLauncher.AppTheme" parent="MJ.LiquidGlass">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowBackground">@drawable/glass_ambient_backdrop</item>
+        <item name="preferenceTheme">@style/MJ.LiquidGlass.PreferenceTheme</item>
+        <item name="android:textSize">@dimen/_14ssp</item>
+    </style>
+</resources>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- MJ Liquid Glass: base dark theme -->
+    <style name="MojoLauncher" parent="@style/Theme.AppCompat.NoActionBar">
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowBackground">@color/background_app</item>
+        <item name="android:statusBarColor">@color/background_status_bar</item>
+        <item name="android:navigationBarColor">@color/background_app</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="preferenceTheme">@style/MJ.LiquidGlass.PreferenceTheme</item>
+        <item name="alertDialogTheme">@style/MJ.LiquidGlass.AlertDialog</item>
+        <item name="android:alertDialogTheme">@style/MJ.LiquidGlass.AlertDialog</item>
+        <item name="dialogCornerRadius">20dp</item>
+        <item name="android:textColorPrimary">@color/primary_text</item>
+        <item name="android:textColorSecondary">@color/secondary_text</item>
+        <item name="android:textColorHint">@color/tertiary_text</item>
+        <item name="colorAccent">@color/glass_accent</item>
+        <item name="colorPrimary">@color/glass_accent</item>
+        <item name="colorPrimaryDark">@color/background_status_bar</item>
+        <item name="colorButtonNormal">@color/glass_base</item>
+        <item name="android:seekBarStyle">@style/MojoLauncher.SeekBar</item>
+        <item name="seekBarStyle">@style/MojoLauncher.SeekBar</item>
+        <item name="android:switchStyle">@style/MojoLauncher.Switch</item>
+        <item name="switchStyle">@style/MojoLauncher.Switch</item>
+        <item name="buttonStyle">@style/MojoLauncher.Button</item>
+        <item name="android:buttonStyleToggle">@style/MojoLauncher.Button.Toggle</item>
+        <item name="android:listViewStyle">@style/MJ.LiquidGlass.ListView</item>
+        <item name="android:spinnerStyle">@style/MJ.LiquidGlass.Spinner</item>
+        <item name="android:spinnerDropDownItemStyle">@style/MJ.LiquidGlass.SpinnerItem</item>
+    </style>
+
+    <!-- Named theme: MJ Liquid Glass -->
+    <style name="MJ.LiquidGlass" parent="MojoLauncher"/>
+
+    <style name="MojoLauncher.AppTheme" parent="MJ.LiquidGlass"/>
+
+    <!-- Glass seekbar with luminous thumb and frosted track -->
+    <style name="MojoLauncher.SeekBar" parent="Widget.AppCompat.SeekBar">
+        <item name="android:progressDrawable">@drawable/minepb_progress</item>
+        <item name="android:thumb">@drawable/mineknob_on_unfiltered</item>
+        <item name="android:thumbOffset">0dp</item>
+        <item name="android:maxHeight">6dp</item>
+        <item name="android:minHeight">6dp</item>
+    </style>
+
+    <!-- Translucent glass switch -->
+    <style name="MojoLauncher.Switch" parent="Widget.AppCompat.CompoundButton.Switch">
+        <item name="track">@drawable/mineknob_track_mask_unfiltered</item>
+        <item name="trackTint">@color/mineknob_track_tint</item>
+        <item name="trackTintMode">src_atop</item>
+        <item name="android:thumb">@drawable/mineknob_switch</item>
+        <item name="switchMinWidth">44dp</item>
+        <item name="switchPadding">8dp</item>
+        <item name="showText">false</item>
+    </style>
+
+    <!-- Glossy glass buttons -->
+    <style name="MojoLauncher.Button" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/glass_button</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="MojoLauncher.Button.Toggle" parent="MojoLauncher.Button">
+        <item name="android:background">@drawable/button_flat_toggle</item>
+    </style>
+
+    <style name="MJ.LiquidGlass.Button.Borderless" parent="Widget.AppCompat.Button.Borderless">
+        <item name="android:background">@drawable/glass_button</item>
+        <item name="android:textColor">@color/glass_accent</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="MJ.LiquidGlass.ListView" parent="Widget.AppCompat.ListView">
+        <item name="android:divider">@drawable/glass_divider</item>
+        <item name="android:dividerHeight">1dp</item>
+        <item name="android:cacheColorHint">@android:color/transparent</item>
+    </style>
+
+    <style name="MJ.LiquidGlass.Spinner" parent="Widget.AppCompat.Spinner">
+        <item name="android:background">@drawable/glass_spinner</item>
+    </style>
+
+    <style name="MJ.LiquidGlass.SpinnerItem" parent="Widget.AppCompat.Spinner.DropDown">
+        <item name="android:background">@drawable/glass_card</item>
+        <item name="android:textColor">@color/primary_text</item>
+    </style>
+
+    <!-- Floating glass dialogs -->
+    <style name="MJ.LiquidGlass.AlertDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/glass_dialog</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:textColorPrimary">@color/primary_text</item>
+        <item name="android:textColorSecondary">@color/secondary_text</item>
+        <item name="colorAccent">@color/glass_accent</item>
+        <item name="buttonBarPositiveButtonStyle">@style/MJ.LiquidGlass.Button.Borderless</item>
+        <item name="buttonBarNegativeButtonStyle">@style/MJ.LiquidGlass.Button.Borderless</item>
+        <item name="buttonBarNeutralButtonStyle">@style/MJ.LiquidGlass.Button.Borderless</item>
+    </style>
+
+    <!-- Glass preference cards -->
+    <style name="MJ.LiquidGlass.PreferenceTheme" parent="PreferenceThemeOverlay.v14.Material">
+        <item name="preferenceScreenStyle">@style/MJ.LiquidGlass.PreferenceScreen</item>
+        <item name="preferenceCategoryStyle">@style/MJ.LiquidGlass.PreferenceCategory</item>
+        <item name="preferenceStyle">@style/MJ.LiquidGlass.Preference</item>
+        <item name="checkBoxPreferenceStyle">@style/MJ.LiquidGlass.Preference</item>
+        <item name="switchPreferenceCompatStyle">@style/MJ.LiquidGlass.Preference.Switch</item>
+        <item name="dialogPreferenceStyle">@style/MJ.LiquidGlass.Preference</item>
+    </style>
+
+    <style name="MJ.LiquidGlass.PreferenceScreen">
+        <item name="android:background">@android:color/transparent</item>
+    </style>
+
+    <style name="MJ.LiquidGlass.PreferenceCategory" parent="Preference.Category.Material">
+        <item name="android:background">@android:color/transparent</item>
+        <item name="titleTextColor">@color/glass_accent</item>
+        <item name="android:titleTextColor">@color/glass_accent</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingTop">20dp</item>
+        <item name="android:paddingBottom">8dp</item>
+    </style>
+
+    <style name="MJ.LiquidGlass.Preference" parent="Preference.Material">
+        <item name="android:background">@drawable/glass_preference</item>
+        <item name="android:textColorPrimary">@color/primary_text</item>
+        <item name="android:textColorSecondary">@color/secondary_text</item>
+        <item name="iconTint">@color/glass_accent</item>
+    </style>
+
+    <style name="MJ.LiquidGlass.Preference.Switch" parent="Preference.SwitchPreferenceCompat.Material">
+        <item name="android:background">@drawable/glass_preference</item>
+        <item name="android:textColorPrimary">@color/primary_text</item>
+        <item name="android:textColorSecondary">@color/secondary_text</item>
+        <item name="iconTint">@color/glass_accent</item>
+    </style>
+
+    <style name="LauncherFragment_Divider">
+        <item name="android:layout_width">1dp</item>
+        <item name="android:layout_height">0dp</item>
+        <item name="android:background">@drawable/glass_divider</item>
+    </style>
+
+    <!-- Floating glass navigation / menu item -->
+    <style name="LauncherMenuButton" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/glass_menu_item</item>
+        <item name="android:textColor">@color/primary_text</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="LauncherMenuButton.Universal" parent="LauncherMenuButton">
+        <item name="android:layout_height">@dimen/_66sdp</item>
+        <item name="android:layout_marginHorizontal">@dimen/_10sdp</item>
+        <item name="android:layout_marginBottom">@dimen/_8sdp</item>
+        <item name="android:paddingStart">@dimen/_22sdp</item>
+    </style>
+
+    <style name="ThickDivider">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:background">@drawable/glass_divider</item>
+    </style>
+
+    <item name="dimension_tracker" type="id" />
+    <style name="DimensionTracker">
+        <item name="android:id">@id/dimension_tracker</item>
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">match_parent</item>
+    </style>
+</resources>

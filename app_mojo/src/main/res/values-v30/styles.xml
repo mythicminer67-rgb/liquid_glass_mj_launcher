@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- API 30+ edge-to-edge: keep system bars transparent so the frosted backdrop flows behind them -->
+<resources>
+    <style name="MojoLauncher.AppTheme" parent="MJ.LiquidGlass">
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+    </style>
+</resources>
