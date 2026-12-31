@@ -197,7 +197,8 @@ public class GlassDrawable extends Drawable {
 
         if (mVariant == Variant.PRIMARY) {
             // Subtle luminous rim for the primary action
-            Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG | Paint.Style.STROKE);
+            Paint glow = new Paint(Paint.ANTI_ALIAS_FLAG);
+            glow.setStyle(Paint.Style.STROKE);
             glow.setColor(0x3B8AE8FF);
             glow.setStrokeWidth(2f * mMetrics.density);
             glow.setAlpha(alpha);
