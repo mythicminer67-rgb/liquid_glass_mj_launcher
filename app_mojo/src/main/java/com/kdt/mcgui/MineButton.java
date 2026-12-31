@@ -4,6 +4,7 @@ import android.content.*;
 import android.graphics.*;
 import android.os.Build;
 import android.util.*;
+import android.view.Gravity;
 
 import androidx.core.content.res.ResourcesCompat;
 
