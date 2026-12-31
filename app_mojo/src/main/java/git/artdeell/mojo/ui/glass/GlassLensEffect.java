@@ -12,7 +12,7 @@ import android.graphics.Rect;
 interface GlassLensEffect {
     boolean draw(Canvas canvas, Rect bounds, Bitmap backdrop,
                  int screenX, int screenY, int screenWidth, int screenHeight,
-                 float radiusPx, float alpha,
+                 float radiusPx, int alpha,
                  float refractionHeight, float refractionAmount,
                  boolean chromaticAberration, boolean depthEffect, float saturation);
 }
