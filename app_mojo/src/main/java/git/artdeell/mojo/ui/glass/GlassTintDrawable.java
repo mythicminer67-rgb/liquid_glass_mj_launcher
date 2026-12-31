@@ -1,5 +1,6 @@
 package git.artdeell.mojo.ui.glass;
 
+import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
@@ -10,16 +11,15 @@ import android.graphics.Rect;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.drawable.Drawable;
-import android.content.Context;
 import android.graphics.drawable.StateListDrawable;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 /**
- * Lightweight glass tint used for list rows and large scroll containers where sampling a
- * per-view blurred backdrop would be too expensive. It shares the Liquid Glass palette,
- * edge light, inner highlight and refraction gradient without the bitmap blur pass.
+ * Lightweight neutral glass tint used as a fallback where sampling the per-view blurred
+ * backdrop is not possible (e.g. dialogs floating in their own window). It shares the Liquid
+ * Glass palette: smoky translucent body, top gloss, diagonal sheen and reflective rim.
  */
 public class GlassTintDrawable extends Drawable {
     private final float mCornerPx;
@@ -44,35 +44,36 @@ public class GlassTintDrawable extends Drawable {
         mStrokeColor = strokeColor;
         mElevated = elevated;
         mStrokePaint.setStyle(Paint.Style.STROKE);
-        mStrokePaint.setStrokeWidth(Math.max(1f, density));
-        mTopLightPaint.setColor(0x38FFFFFF);
+        mStrokePaint.setStrokeWidth(Math.max(1f, 1.1f * density));
+        mTopLightPaint.setColor(0x8CFFFFFF);
         mTopLightPaint.setStrokeWidth(Math.max(1f, 1.5f * density));
     }
 
     public static GlassTintDrawable createPanel(Context context) {
-        return new GlassTintDrawable(context, 20f, 0xB81D3050, 0xA20E182C, 0x3CFFFFFF, true);
+        return new GlassTintDrawable(context, 24f, 0x66171A21, 0x470B0C10, 0x80FFFFFF, true);
     }
 
     public static GlassTintDrawable createCard(Context context) {
-        return new GlassTintDrawable(context, 16f, 0xB41C2D4A, 0xA0101B30, 0x33FFFFFF, true);
+        return new GlassTintDrawable(context, 22f, 0x5E16191F, 0x420B0C10, 0x54FFFFFF, true);
     }
 
     public static GlassTintDrawable createRow(Context context) {
-        return new GlassTintDrawable(context, 14f, 0xA6172842, 0x98111D33, 0x2AFFFFFF, false);
+        return new GlassTintDrawable(context, 18f, 0x3D171A21, 0x2B0E1015, 0x38FFFFFF, false);
     }
 
     public static GlassTintDrawable createBar(Context context) {
-        return new GlassTintDrawable(context, 22f, 0xC21B2D4B, 0xAE0D1729, 0x38FFFFFF, true);
+        return new GlassTintDrawable(context, 22f, 0x66171A21, 0x470B0C10, 0x80FFFFFF, true);
     }
 
     private void updateShaders(Rect bounds) {
-        mFillPaint.setShader(new LinearGradient(bounds.left, bounds.top, bounds.right, bounds.bottom,
+        mFillPaint.setShader(new LinearGradient(bounds.left, bounds.top,
+                bounds.left + bounds.width() * 0.38f, bounds.bottom,
                 new int[]{mColorTop, mColorBottom}, null, Shader.TileMode.CLAMP));
         mSheenPaint.setShader(new LinearGradient(bounds.left, bounds.top, bounds.right, bounds.bottom,
-                new int[]{0x1EFFFFFF, 0x00FFFFFF, 0x04FFFFFF, 0x14B8A6FF},
-                new float[]{0f, 0.36f, 0.74f, 1f}, Shader.TileMode.CLAMP));
-        mStrokePaint.setShader(new LinearGradient(bounds.left, bounds.top, bounds.left, bounds.bottom,
-                new int[]{0x55FFFFFF, 0x2CFFFFFF, 0x1CFFFFFF},
+                new int[]{0x33FFFFFF, 0x0AFFFFFF, 0x00FFFFFF, 0x14E4D6FF},
+                new float[]{0f, 0.3f, 0.62f, 1f}, Shader.TileMode.CLAMP));
+        mStrokePaint.setShader(new LinearGradient(0, bounds.top, 0, bounds.bottom,
+                new int[]{mStrokeColor, mStrokeColor & 0x40FFFFFF, mStrokeColor & 0x24FFFFFF},
                 new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP));
     }
 
@@ -95,9 +96,10 @@ public class GlassTintDrawable extends Drawable {
         canvas.drawRect(bounds, mFillPaint);
         mSheenPaint.setAlpha(alpha);
         canvas.drawRect(bounds, mSheenPaint);
-        mTopLightPaint.setAlpha((int) (0x38 * (alpha / 255f)));
-        canvas.drawLine(bounds.left + mCornerPx * 0.6f, bounds.top + 1.5f,
-                bounds.right - mCornerPx * 0.6f, bounds.top + 1.5f, mTopLightPaint);
+        mTopLightPaint.setAlpha((int) (0x8C * (alpha / 255f)));
+        float inset = Math.min(mCornerPx * 0.6f + 4f, bounds.width() * 0.25f);
+        canvas.drawLine(bounds.left + inset, bounds.top + 1.5f,
+                bounds.right - inset, bounds.top + 1.5f, mTopLightPaint);
         canvas.restore();
         mStrokePaint.setAlpha(alpha);
         canvas.drawPath(mPath, mStrokePaint);
@@ -126,11 +128,11 @@ public class GlassTintDrawable extends Drawable {
         states.addState(new int[]{android.R.attr.state_focused}, createPressedRow(context));
         states.addState(new int[]{}, createRow(context));
         states.setEnterFadeDuration(120);
-        states.setExitFadeDuration(200);
+        states.setExitFadeDuration(220);
         return states;
     }
 
     private static GlassTintDrawable createPressedRow(Context context) {
-        return new GlassTintDrawable(context, 14f, 0xCE3B8ECB, 0xBA2E69A8, 0x60FFFFFF, false);
+        return new GlassTintDrawable(context, 18f, 0x5E8FDFFF, 0x473B85C4, 0x99FFFFFF, false);
     }
 }

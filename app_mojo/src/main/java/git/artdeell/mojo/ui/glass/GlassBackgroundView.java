@@ -57,7 +57,9 @@ public class GlassBackgroundView extends View {
         int h = getHeight();
         if (w <= 0 || h <= 0) return;
         if (mBackdrop == null || mBackdropW != w || mBackdropH != h) {
-            mBackdrop = GlassBackdrop.getInstance(getContext()).getBlurred(getContext(), w, h);
+            // The backdrop itself is drawn sharp; glass surfaces sample its genuinely blurred
+            // counterpart so the frosting is clearly visible against this atmospheric scene.
+            mBackdrop = GlassBackdrop.getInstance(getContext()).getSharp(getContext(), w, h);
             mBackdropW = w;
             mBackdropH = h;
         }
@@ -65,7 +67,7 @@ public class GlassBackgroundView extends View {
             mDst.set(0, 0, w, h);
             canvas.drawBitmap(mBackdrop, null, mDst, mPaint);
         } else {
-            canvas.drawColor(0xFF070C18);
+            canvas.drawColor(0xFF050507);
         }
     }
 }

@@ -2,13 +2,20 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
+            <solid android:color="#262A3B4B" />
             <corners android:radius="16dp" />
+            <stroke android:width="2dp" android:color="#80A9E8FF" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="15dp" />
             <gradient
                 android:angle="135"
-                android:centerColor="#C0256D9F"
-                android:endColor="#B8225B8A"
-                android:startColor="#DA4599D4" />
-            <stroke android:width="2dp" android:color="#9E8AE8FF" />
+                android:startColor="#5E2C3B4C"
+                android:centerColor="#4D1E2A37"
+                android:endColor="#40151D27" />
+            <stroke android:width="1dp" android:color="#52FFFFFF" />
         </shape>
     </item>
     <item>
@@ -16,10 +23,10 @@
             <corners android:radius="15dp" />
             <gradient
                 android:angle="270"
-                android:centerColor="#08FFFFFF"
+                android:startColor="#52FFFFFF"
+                android:centerColor="#0FFFFFFF"
                 android:centerY="0.4"
-                android:endColor="#00FFFFFF"
-                android:startColor="#4EFFFFFF" />
+                android:endColor="#00FFFFFF" />
             <padding
                 android:bottom="@dimen/padding_input_bottom"
                 android:top="@dimen/padding_input_top" />

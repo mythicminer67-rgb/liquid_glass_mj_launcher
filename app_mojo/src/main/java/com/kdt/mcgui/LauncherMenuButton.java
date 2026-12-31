@@ -2,19 +2,18 @@ package com.kdt.mcgui;
 
 import android.content.Context;
 import android.content.res.Resources;
-import android.content.res.TypedArray;
+import android.os.Build;
 import android.util.AttributeSet;
 import android.util.TypedValue;
 import android.view.Gravity;
-import android.view.ViewGroup;
-import android.widget.LinearLayout;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.core.content.res.ResourcesCompat;
 
-
 import git.artdeell.mojo.R;
+import git.artdeell.mojo.ui.glass.GlassDrawable;
+import git.artdeell.mojo.ui.glass.GlassHelper;
 
 import fr.spse.extended_view.ExtendedButton;
 
@@ -36,10 +35,21 @@ public class LauncherMenuButton extends ExtendedButton {
 
         int padding = resources.getDimensionPixelSize(R.dimen._22sdp);
         setCompoundDrawablePadding(padding);
-        setPaddingRelative(padding, 0, 0, 0);
+        setPaddingRelative(padding, 0, padding, 0);
         setGravity(Gravity.CENTER_VERTICAL);
 
-        setTextSize(TypedValue.COMPLEX_UNIT_PX, getResources().getDimensionPixelSize(R.dimen._12ssp));
+        setTextSize(TypedValue.COMPLEX_UNIT_PX, resources.getDimensionPixelSize(R.dimen._12ssp));
+        setTextColor(resources.getColor(R.color.primary_text));
+        setAllCaps(false);
+        setTypeface(ResourcesCompat.getFont(getContext(), R.font.noto_sans_bold));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            setLetterSpacing(0.02f);
+            setStateListAnimator(null);
+        }
+
+        // MJ Liquid Glass: real frosted full-bleed menu bar with reflective rim.
+        GlassDrawable glass = new GlassDrawable(getContext(), GlassDrawable.Variant.MENU_ITEM, 22f);
+        GlassHelper.bindGlass(this, glass);
 
         // Set drawable size
         int[] sizes = getExtendedViewData().getSizeCompounds();

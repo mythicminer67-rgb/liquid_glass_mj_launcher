@@ -115,6 +115,7 @@
 				android:layout_width="0dp"
 				android:layout_height="@dimen/_48sdp"
 				android:background="?attr/selectableItemBackground"
+				android:tag="mjglass:row:20"
 				android:drawableEnd="@drawable/glass_spinner_arrow"
 				app:drawableEndSize="@dimen/padding_heavy"
 				app:drawableStartIntegerScaling="true"
@@ -132,6 +133,7 @@
 				android:layout_marginStart="@dimen/_4sdp"
 				android:layout_marginEnd="@dimen/_6sdp"
 				android:background="@drawable/glass_icon_button"
+				android:tag="mjglass:icon:20"
 				android:contentDescription="@string/glass_content_desc_edit_instance"
 				android:src="@drawable/ic_px_edit"
 				android:tint="@color/glass_accent"
@@ -142,6 +144,7 @@
 
 			<com.kdt.mcgui.MineButton
 				android:id="@+id/play_button"
+				android:tag="mjglass:primary:30"
 				android:layout_width="wrap_content"
 				android:layout_height="@dimen/_48sdp"
 				android:minWidth="@dimen/_112sdp"

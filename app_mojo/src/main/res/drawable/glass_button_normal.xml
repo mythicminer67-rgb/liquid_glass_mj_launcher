@@ -2,55 +2,42 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#59040A16" />
+            <solid android:color="#1F0F1116" />
             <corners android:radius="26dp" />
-            <stroke android:width="1dp" android:color="#22FFFFFF" />
+            <stroke android:width="1dp" android:color="#45FFFFFF" />
         </shape>
     </item>
-    <item
-        android:bottom="1dp"
-        android:left="1dp"
-        android:right="1dp"
-        android:top="1dp">
+    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
         <shape android:shape="rectangle">
             <corners android:radius="25dp" />
             <gradient
                 android:angle="135"
-                android:centerColor="#AD1A2C4A"
-                android:endColor="#9E122139"
-                android:startColor="#C4284167" />
-            <stroke android:width="1dp" android:color="#3CFFFFFF" />
+                android:startColor="#661A1E27"
+                android:centerColor="#5013171D"
+                android:endColor="#3D0C0E12" />
+            <stroke android:width="1dp" android:color="#3DFFFFFF" />
         </shape>
     </item>
-    <!-- Specular light streak -->
-    <item
-        android:bottom="1dp"
-        android:left="1dp"
-        android:right="1dp"
-        android:top="1dp">
+    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="25dp" />
+            <gradient
+                android:angle="270"
+                android:startColor="#66FFFFFF"
+                android:centerColor="#10FFFFFF"
+                android:centerY="0.42"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
         <shape android:shape="rectangle">
             <corners android:radius="25dp" />
             <gradient
                 android:angle="315"
+                android:startColor="#00FFFFFF"
                 android:centerColor="#1FFFFFFF"
-                android:endColor="#008AE8FF"
-                android:startColor="#00FFFFFF" />
-        </shape>
-    </item>
-    <!-- Top highlight -->
-    <item
-        android:bottom="1dp"
-        android:left="2dp"
-        android:right="2dp"
-        android:top="1dp">
-        <shape android:shape="rectangle">
-            <corners android:radius="24dp" />
-            <gradient
-                android:angle="270"
-                android:centerColor="#05FFFFFF"
-                android:centerY="0.45"
-                android:endColor="#00FFFFFF"
-                android:startColor="#48FFFFFF" />
+                android:centerY="0.5"
+                android:endColor="#00FFFFFF" />
         </shape>
     </item>
 </layer-list>

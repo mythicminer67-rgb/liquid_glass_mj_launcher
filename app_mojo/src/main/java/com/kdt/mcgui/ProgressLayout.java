@@ -85,9 +85,9 @@ public class ProgressLayout extends ConstraintLayout implements View.OnClickList
         mLinearLayout = findViewById(R.id.progress_linear_layout);
         mTaskNumberDisplayer = findViewById(R.id.progress_textview);
         mFlipArrow = findViewById(R.id.progress_flip_arrow);
-        // MJ Liquid Glass: floating frosted task bar
-        setBackground(new git.artdeell.mojo.ui.glass.GlassTintDrawable(
-                getContext(), 22f, 0xD01E3254, 0xBC0F1B30, 0x44FFFFFF, true));
+        // MJ Liquid Glass: real frosted floating task bar sampled from the ambient backdrop.
+        git.artdeell.mojo.ui.glass.GlassHelper.applyGlassBackground(this,
+                git.artdeell.mojo.ui.glass.GlassDrawable.Variant.CARD, 24f);
         int padH = getResources().getDimensionPixelOffset(R.dimen._2sdp);
         int padV = getResources().getDimensionPixelOffset(R.dimen.padding_tiny);
         setPadding(padH, padV, padH, padV);
@@ -134,8 +134,32 @@ public class ProgressLayout extends ConstraintLayout implements View.OnClickList
 
     @Override
     public void onClick(View v) {
-        mLinearLayout.setVisibility(mLinearLayout.getVisibility() == GONE ? VISIBLE : GONE);
-        mFlipArrow.setRotation(mLinearLayout.getVisibility() == GONE? 0 : 180);
+        boolean expand = mLinearLayout.getVisibility() != VISIBLE;
+        mLinearLayout.animate().cancel();
+        mFlipArrow.animate().cancel();
+        if (expand) {
+            mLinearLayout.setAlpha(0f);
+            mLinearLayout.setVisibility(VISIBLE);
+            mLinearLayout.animate()
+                    .alpha(1f)
+                    .setDuration(240)
+                    .setInterpolator(new android.view.animation.DecelerateInterpolator(1.6f))
+                    .start();
+        } else {
+            mLinearLayout.animate()
+                    .alpha(0f)
+                    .setDuration(170)
+                    .setInterpolator(new android.view.animation.AccelerateInterpolator(1.4f))
+                    .withEndAction(() -> {
+                        if (mLinearLayout.getAlpha() == 0f) mLinearLayout.setVisibility(GONE);
+                    })
+                    .start();
+        }
+        mFlipArrow.animate()
+                .rotation(expand ? 180f : 0f)
+                .setDuration(340)
+                .setInterpolator(new android.view.animation.OvershootInterpolator(1.8f))
+                .start();
     }
 
     @Override

@@ -102,11 +102,13 @@ public abstract class SideDialogView {
         // Attach layouts
         mParent.addView(mDialogLayout);
 
-        mSideDialogAnimator = ObjectAnimator.ofFloat(mDialogLayout, "x", 0).setDuration(600);
-        mSideDialogAnimator.setInterpolator(new AccelerateDecelerateInterpolator());
+        // MJ Liquid Glass: springy slide-in with a soft fade.
+        mSideDialogAnimator = ObjectAnimator.ofFloat(mDialogLayout, "x", 0).setDuration(480);
+        mSideDialogAnimator.setInterpolator(new android.view.animation.OvershootInterpolator(0.65f));
 
         mDialogLayout.setElevation(10);
         mDialogLayout.setTranslationZ(10);
+        mDialogLayout.setAlpha(0f);
 
         mDialogLayout.setVisibility(View.VISIBLE);
         // MJ Liquid Glass: floating frosted panel with real background blur
@@ -114,6 +116,10 @@ public abstract class SideDialogView {
         mDialogLayout.setPadding(glassPad, glassPad, glassPad, glassPad);
         git.artdeell.mojo.ui.glass.GlassHelper.applyGlassBackground(mDialogLayout,
                 git.artdeell.mojo.ui.glass.GlassDrawable.Variant.PANEL, 24f);
+        // Upgrade buttons and rows inflated inside the side dialog to real glass as well.
+        git.artdeell.mojo.ui.glass.GlassHelper.applyTo(mDialogLayout);
+        mDialogLayout.animate().alpha(1f).setDuration(260)
+                .setInterpolator(new android.view.animation.DecelerateInterpolator(1.5f)).start();
 
         //TODO offset better according to view width
         mDialogLayout.setX(-mDialogLayout.getResources().getDimensionPixelOffset(R.dimen._280sdp));
@@ -159,6 +165,15 @@ public abstract class SideDialogView {
 
         // To avoid UI sizing issue when the dialog is not fully inflated
         onAppear();
+        if (mDialogLayout != null) {
+            mDialogLayout.animate().cancel();
+            mDialogLayout.animate().alpha(1f).setDuration(240)
+                    .setInterpolator(new android.view.animation.DecelerateInterpolator(1.5f)).start();
+            if (mSideDialogAnimator != null) {
+                mSideDialogAnimator.setInterpolator(new android.view.animation.OvershootInterpolator(0.65f));
+                mSideDialogAnimator.setDuration(480);
+            }
+        }
         ViewGroup parent = getParent();
         mScrollView.post(()->{
             if(mDialogLayout == null) return;
@@ -211,6 +226,8 @@ public abstract class SideDialogView {
         else
             mSideDialogAnimator.setFloatValues(mMargin, -mDialogLayout.getWidth());
 
+        mSideDialogAnimator.setInterpolator(new android.view.animation.AccelerateInterpolator(1.4f));
+        mSideDialogAnimator.setDuration(240);
         if(destroy) {
             onDisappear();
             onDestroy();
@@ -222,6 +239,8 @@ public abstract class SideDialogView {
             });
         }
 
+        mDialogLayout.animate().alpha(0f).setDuration(190)
+                .setInterpolator(new android.view.animation.AccelerateInterpolator(1.2f)).start();
         mSideDialogAnimator.start();
     }
 

@@ -64,6 +64,11 @@ public class GlassSurface extends FrameLayout {
                 : new GlassDrawable(context, variant);
         if (dim > 0f) mGlassDrawable.setExtraDim(dim);
         setBackground(mGlassDrawable);
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.LOLLIPOP) {
+            float density = context.getResources().getDisplayMetrics().density;
+            setElevation((variant == GlassDrawable.Variant.PRIMARY ? 10f : 8f) * density);
+            setClipToOutline(false);
+        }
     }
 
     @Override

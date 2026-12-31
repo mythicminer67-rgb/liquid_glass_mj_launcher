@@ -4,13 +4,16 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/background_app"
+    android:background="@android:color/transparent"
     android:paddingHorizontal="@dimen/fragment_padding_medium">
 
     <com.kdt.pickafile.FileListView
         android:id="@+id/file_selector"
         android:layout_width="match_parent"
         android:layout_height="0dp"
+        android:tag="mjglass:card:22"
+        android:padding="@dimen/_4sdp"
+        android:clipToPadding="false"
 
         android:layout_marginTop="8dp"
         app:layout_constraintBottom_toTopOf="@id/file_selector_create_folder"

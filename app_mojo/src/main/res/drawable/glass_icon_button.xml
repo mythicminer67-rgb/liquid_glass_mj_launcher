@@ -1,12 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <selector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:enterFadeDuration="120"
-    android:exitFadeDuration="200">
+    android:enterFadeDuration="120" android:exitFadeDuration="220">
     <item android:state_pressed="true">
         <layer-list>
             <item>
                 <shape android:shape="oval">
-                    <solid android:color="#703AADEB" />
+                    <solid android:color="#332A3D4E" />
+                    <stroke android:width="1dp" android:color="#80A9E8FF" />
+                </shape>
+            </item>
+            <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
+                <shape android:shape="oval">
+                    <gradient
+                        android:angle="135"
+                        android:startColor="#7A3D4D60"
+                        android:centerColor="#662C3847"
+                        android:endColor="#551C2530" />
                     <stroke android:width="1dp" android:color="#80FFFFFF" />
                 </shape>
             </item>
@@ -16,22 +25,28 @@
         <layer-list>
             <item>
                 <shape android:shape="oval">
-                    <solid android:color="#4A040A16" />
-                    <stroke android:width="1dp" android:color="#22FFFFFF" />
+                    <solid android:color="#1A0F1116" />
+                    <stroke android:width="1dp" android:color="#45FFFFFF" />
                 </shape>
             </item>
-            <item
-                android:bottom="1dp"
-                android:left="1dp"
-                android:right="1dp"
-                android:top="1dp">
+            <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
                 <shape android:shape="oval">
                     <gradient
                         android:angle="135"
-                        android:centerColor="#B21D3252"
-                        android:endColor="#A2122038"
-                        android:startColor="#CC2C4874" />
-                    <stroke android:width="1dp" android:color="#3CFFFFFF" />
+                        android:startColor="#5E1B2029"
+                        android:centerColor="#4512161C"
+                        android:endColor="#33101419" />
+                    <stroke android:width="1dp" android:color="#33FFFFFF" />
+                </shape>
+            </item>
+            <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
+                <shape android:shape="oval">
+                    <gradient
+                        android:angle="270"
+                        android:startColor="#4DFFFFFF"
+                        android:centerColor="#0FFFFFFF"
+                        android:centerY="0.45"
+                        android:endColor="#00FFFFFF" />
                 </shape>
             </item>
         </layer-list>

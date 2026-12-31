@@ -1,41 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MJ Liquid Glass: elevated glass card -->
+<!-- MJ Liquid Glass: floating clear glass card -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#5A040A16" />
-            <corners android:radius="18dp" />
-            <stroke android:width="1dp" android:color="#1CFFFFFF" />
+            <solid android:color="#1C101217" />
+            <corners android:radius="20dp" />
+            <stroke android:width="1dp" android:color="#40FFFFFF" />
         </shape>
     </item>
-    <item
-        android:bottom="1dp"
-        android:left="1dp"
-        android:right="1dp"
-        android:top="1dp">
+    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
         <shape android:shape="rectangle">
-            <corners android:radius="17dp" />
+            <corners android:radius="19dp" />
             <gradient
                 android:angle="135"
-                android:centerColor="#B4172741"
-                android:endColor="#A6101A2E"
-                android:startColor="#C0203456" />
+                android:startColor="#5E181C23"
+                android:centerColor="#4A101318"
+                android:endColor="#3D0A0B0F" />
             <stroke android:width="1dp" android:color="#2EFFFFFF" />
         </shape>
     </item>
-    <item
-        android:bottom="1dp"
-        android:left="1dp"
-        android:right="1dp"
-        android:top="1dp">
+    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
         <shape android:shape="rectangle">
-            <corners android:radius="17dp" />
+            <corners android:radius="19dp" />
             <gradient
                 android:angle="270"
-                android:centerColor="#04FFFFFF"
-                android:centerY="0.35"
-                android:endColor="#00FFFFFF"
-                android:startColor="#30FFFFFF" />
+                android:startColor="#45FFFFFF"
+                android:centerColor="#0FFFFFFF"
+                android:centerY="0.36"
+                android:endColor="#00FFFFFF" />
+        </shape>
+    </item>
+    <item android:bottom="1dp" android:left="2dp" android:right="2dp" android:top="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="18dp" />
+            <gradient
+                android:angle="315"
+                android:startColor="#0FFFFFFF"
+                android:centerColor="#00FFFFFF"
+                android:endColor="#14C9B8FF" />
         </shape>
     </item>
 </layer-list>

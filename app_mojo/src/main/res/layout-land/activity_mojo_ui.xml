@@ -48,6 +48,7 @@
             android:layout_gravity="end|center_vertical"
             android:layout_marginEnd="@dimen/_6sdp"
             android:background="@drawable/glass_icon_button"
+            android:tag="mjglass:icon:20"
             android:contentDescription="@string/glass_content_desc_settings"
             android:scaleType="fitCenter"
             android:padding="@dimen/_7sdp"

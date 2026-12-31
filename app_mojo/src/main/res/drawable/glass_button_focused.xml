@@ -2,39 +2,31 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#5A040A16" />
+            <solid android:color="#26222E3A" />
             <corners android:radius="26dp" />
-            <stroke android:width="1dp" android:color="#458AE8FF" />
+            <stroke android:width="1dp" android:color="#70A9E8FF" />
         </shape>
     </item>
-    <item
-        android:bottom="1dp"
-        android:left="1dp"
-        android:right="1dp"
-        android:top="1dp">
+    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
         <shape android:shape="rectangle">
             <corners android:radius="25dp" />
             <gradient
                 android:angle="135"
-                android:centerColor="#BD203A60"
-                android:endColor="#AE1A2E50"
-                android:startColor="#D0386290" />
-            <stroke android:width="1dp" android:color="#5CFFFFFF" />
+                android:startColor="#6E2D3A49"
+                android:centerColor="#5E232D3A"
+                android:endColor="#4D171E27" />
+            <stroke android:width="1dp" android:color="#66FFFFFF" />
         </shape>
     </item>
-    <item
-        android:bottom="1dp"
-        android:left="2dp"
-        android:right="2dp"
-        android:top="1dp">
+    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
         <shape android:shape="rectangle">
-            <corners android:radius="24dp" />
+            <corners android:radius="25dp" />
             <gradient
                 android:angle="270"
-                android:centerColor="#06FFFFFF"
+                android:startColor="#66FFFFFF"
+                android:centerColor="#14FFFFFF"
                 android:centerY="0.45"
-                android:endColor="#00FFFFFF"
-                android:startColor="#50FFFFFF" />
+                android:endColor="#00FFFFFF" />
         </shape>
     </item>
 </layer-list>

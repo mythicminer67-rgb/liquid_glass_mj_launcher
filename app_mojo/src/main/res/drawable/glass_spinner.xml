@@ -2,39 +2,31 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#55040A16" />
+            <solid android:color="#1A101217" />
             <corners android:radius="20dp" />
-            <stroke android:width="1dp" android:color="#22FFFFFF" />
+            <stroke android:width="1dp" android:color="#40FFFFFF" />
         </shape>
     </item>
-    <item
-        android:bottom="1dp"
-        android:left="1dp"
-        android:right="1dp"
-        android:top="1dp">
+    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
         <shape android:shape="rectangle">
             <corners android:radius="19dp" />
             <gradient
                 android:angle="135"
-                android:centerColor="#A815233A"
-                android:endColor="#9C0F1A2D"
-                android:startColor="#BD203654" />
-            <stroke android:width="1dp" android:color="#33FFFFFF" />
+                android:startColor="#4D191D25"
+                android:centerColor="#3D12161C"
+                android:endColor="#2E0C0E12" />
+            <stroke android:width="1dp" android:color="#2EFFFFFF" />
         </shape>
     </item>
-    <item
-        android:bottom="1dp"
-        android:left="2dp"
-        android:right="2dp"
-        android:top="1dp">
+    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
         <shape android:shape="rectangle">
-            <corners android:radius="18dp" />
+            <corners android:radius="19dp" />
             <gradient
                 android:angle="270"
-                android:centerColor="#03FFFFFF"
-                android:centerY="0.4"
-                android:endColor="#00FFFFFF"
-                android:startColor="#30FFFFFF" />
+                android:startColor="#40FFFFFF"
+                android:centerColor="#0FFFFFFF"
+                android:centerY="0.42"
+                android:endColor="#00FFFFFF" />
         </shape>
     </item>
 </layer-list>
