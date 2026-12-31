@@ -6,6 +6,7 @@ import android.graphics.Canvas;
 import android.graphics.Color;
 import android.graphics.ColorFilter;
 import android.graphics.LinearGradient;
+import android.graphics.Paint;
 import android.graphics.Path;
 import android.graphics.PixelFormat;
 import android.graphics.Rect;
@@ -46,6 +47,7 @@ public class GlassDrawable extends Drawable {
     private int mScreenWidth;
     private int mScreenHeight;
     private float mExtraDim = 0f;
+    private int mAlpha = 255;
 
     public GlassDrawable(@NonNull Context context, @NonNull Variant variant) {
         this(context, variant, defaultCornerDp(variant));
@@ -135,13 +137,13 @@ public class GlassDrawable extends Drawable {
     }
 
     private static int mix(int a, int b, float ratio) {
-        int ar = (a >> 24) & 0xFF, ag = (a >> 16) & 0xFF, ab = (a >> 8) & 0xFF, aa = a & 0xFF;
-        int br = (b >> 24) & 0xFF, bg = (b >> 16) & 0xFF, bb = (b >> 8) & 0xFF, ba = b & 0xFF;
+        int aa = (a >>> 24) & 0xFF, ar = (a >> 16) & 0xFF, ag = (a >> 8) & 0xFF, ab = a & 0xFF;
+        int ba = (b >>> 24) & 0xFF, br = (b >> 16) & 0xFF, bg = (b >> 8) & 0xFF, bb = b & 0xFF;
+        int al = (int) (aa + (ba - aa) * ratio);
         int r = (int) (ar + (br - ar) * ratio);
         int g = (int) (ag + (bg - ag) * ratio);
         int bl = (int) (ab + (bb - ab) * ratio);
-        int al = (int) (aa + (ba - aa) * ratio);
-        return (r << 24) | (g << 16) | (bl << 8) | al;
+        return (al << 24) | (r << 16) | (g << 8) | bl;
     }
 
     @Override
@@ -209,7 +211,15 @@ public class GlassDrawable extends Drawable {
 
     @Override
     public void setAlpha(int alpha) {
-        if (getAlpha() != alpha) invalidateSelf();
+        if (mAlpha != alpha) {
+            mAlpha = alpha;
+            invalidateSelf();
+        }
+    }
+
+    @Override
+    public int getAlpha() {
+        return mAlpha;
     }
 
     @Override
