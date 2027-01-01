@@ -1,37 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- MJ Liquid Glass palette: deep near-black atmosphere + neutral clear glass + icy accents -->
+    <!-- MJ Liquid Glass palette: obsidian depth + transparent crystal + cyan/blue/violet refraction -->
 
-    <!-- Game control overlay buttons (kept visually consistent with the glass system) -->
-    <color name="control_button_color">#3CC8E8FF</color>
-    <color name="control_button_pressed_color">#66A5F3FF</color>
+    <!-- Game control overlay buttons -->
+    <color name="control_button_color">#337DD3FC</color>
+    <color name="control_button_pressed_color">#5938BDF8</color>
 
-    <!-- Core surfaces: near-black, never navy -->
-    <color name="minebutton_color">#A9E9FF</color>
-    <color name="minebutton_secondary">#C9B8FF</color>
-    <color name="background_app">#050507</color>
-    <color name="divider">#24FFFFFF</color>
-    <color name="background_overlay">#8A0E0F13</color>
-    <color name="background_status_bar">#050507</color>
-    <color name="background_bottom_bar">#F00A0B0E</color>
+    <!-- Core surfaces & accents -->
+    <color name="minebutton_color">#7DD3FC</color>
+    <color name="minebutton_secondary">#A78BFA</color>
+    <color name="background_app">#05070D</color>
+    <color name="divider">#1FFFFFFF</color>
+    <color name="background_overlay">#590B101C</color>
+    <color name="background_status_bar">#05070D</color>
+    <color name="background_bottom_bar">#99080B14</color>
     <color name="icon_outline_color">#F2F6FF</color>
 
     <!-- Typography -->
-    <color name="primary_text">#F7FAFF</color>
-    <color name="secondary_text">#C3C9D3</color>
-    <color name="tertiary_text">#8C929D</color>
+    <color name="primary_text">#F5F8FF</color>
+    <color name="secondary_text">#BDC7D8</color>
+    <color name="tertiary_text">#828FA4</color>
 
-    <!-- Glass tokens -->
-    <color name="glass_base">#4D14171D</color>
-    <color name="glass_elevated">#5E16191F</color>
-    <color name="glass_subtle">#2E12141A</color>
-    <color name="glass_stroke">#47FFFFFF</color>
-    <color name="glass_stroke_strong">#8CFFFFFF</color>
-    <color name="glass_highlight">#4DFFFFFF</color>
-    <color name="glass_accent">#A9E9FF</color>
-    <color name="glass_accent_soft">#C9B8FF</color>
-    <color name="glass_shadow">#A6000004</color>
-    <color name="glass_success">#7BEBC2</color>
-    <color name="glass_warning">#FFD98A</color>
-    <color name="glass_danger">#FF8CA0</color>
+    <!-- Liquid Glass tokens -->
+    <color name="glass_base">#22101624</color>
+    <color name="glass_elevated">#2E121A2B</color>
+    <color name="glass_subtle">#16101624</color>
+    <color name="glass_stroke">#45FFFFFF</color>
+    <color name="glass_stroke_strong">#6EFFFFFF</color>
+    <color name="glass_highlight">#22FFFFFF</color>
+    <color name="glass_accent">#7DD3FC</color>
+    <color name="glass_accent_blue">#38BDF8</color>
+    <color name="glass_accent_soft">#A78BFA</color>
+    <color name="glass_shadow">#8C02040A</color>
+    <color name="glass_success">#6EE7B7</color>
+    <color name="glass_warning">#FCD34D</color>
+    <color name="glass_danger">#FF6B81</color>
 </resources>

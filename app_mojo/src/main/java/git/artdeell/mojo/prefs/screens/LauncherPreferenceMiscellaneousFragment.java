@@ -30,12 +30,13 @@ public class LauncherPreferenceMiscellaneousFragment extends LauncherPreferenceF
     private final ActivityResultLauncher<Uri> mMigrateLauncher = registerForActivityResult(
             new ActivityResultContracts.OpenDocumentTree(), (uri) -> {
                 if(uri != null) {
-                    new AlertDialog.Builder(getLauncherActivity())
-                            .setTitle(R.string.migration_progress_warning_title)
-                            .setMessage(R.string.migration_progress_warning_summary)
-                            .setPositiveButton(android.R.string.ok, (d, w) -> new DataMigrator(getLauncherActivity(), uri).migrateData())
-                            .setNegativeButton(android.R.string.cancel, null)
-                            .show();
+                    git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(
+                            new AlertDialog.Builder(getLauncherActivity())
+                                    .setTitle(R.string.migration_progress_warning_title)
+                                    .setMessage(R.string.migration_progress_warning_summary)
+                                    .setPositiveButton(android.R.string.ok, (d, w) -> new DataMigrator(getLauncherActivity(), uri).migrateData())
+                                    .setNegativeButton(android.R.string.cancel, null)
+                                    .show());
                 }
             }
     );

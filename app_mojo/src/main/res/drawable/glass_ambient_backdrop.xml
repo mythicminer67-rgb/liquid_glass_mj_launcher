@@ -1,22 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MJ Liquid Glass: deep near-black atmospheric fallback / window background -->
+<!-- MJ Liquid Glass: deep obsidian atmospheric fallback with ice-blue & violet depth -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
             <gradient
                 android:angle="135"
-                android:startColor="#0C0E14"
-                android:centerColor="#07080C"
-                android:endColor="#030304" />
+                android:startColor="#070A12"
+                android:centerColor="#05070D"
+                android:endColor="#030408" />
         </shape>
     </item>
     <item>
         <shape android:shape="rectangle">
             <gradient
                 android:angle="315"
-                android:startColor="#00000000"
-                android:centerColor="#149FC2E6"
-                android:endColor="#0EFFFFFF" />
+                android:startColor="#2438BDF8"
+                android:centerColor="#08000000"
+                android:endColor="#228B5CF6" />
         </shape>
     </item>
 </layer-list>

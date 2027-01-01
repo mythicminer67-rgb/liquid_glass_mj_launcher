@@ -43,7 +43,7 @@ public abstract class LifecycleAwareAlertDialog implements LifecycleEventObserve
         builder.setOnDismissListener(wrapDismissListener(null));
         dialogCreator.createDialog(this, builder);
         mLifecycle.addObserver(this);
-        mDialog = builder.show();
+        mDialog = git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(builder.show());
     }
 
     /**

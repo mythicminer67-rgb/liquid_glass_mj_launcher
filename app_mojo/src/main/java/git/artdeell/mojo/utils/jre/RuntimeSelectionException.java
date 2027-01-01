@@ -43,7 +43,7 @@ public class RuntimeSelectionException extends Exception implements ContextExecu
             );
         }
         ShowErrorActivity.installRemoteDialogHandling(activity, builder);
-        builder.show();
+        git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(builder.show());
     }
 
     @Override

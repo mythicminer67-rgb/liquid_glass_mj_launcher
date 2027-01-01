@@ -25,7 +25,7 @@ public class VersionSelectorDialog {
 
         expandableListView.setAdapter(adapter);
         builder.setView(expandableListView);
-        AlertDialog dialog = builder.show();
+        AlertDialog dialog = git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(builder.show());
 
         expandableListView.setOnChildClickListener((parent, v1, groupPosition, childPosition, id) -> {
             String version = adapter.getChild(groupPosition, childPosition);

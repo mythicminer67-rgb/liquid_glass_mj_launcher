@@ -30,11 +30,12 @@ public class ExitActivity extends AppCompatActivity {
 
         String message = isSignal ? getString(R.string.mcn_abort_title) : getString(R.string.mcn_exit_title, code);
 
-        new AlertDialog.Builder(this)
-                .setMessage(message)
-                .setPositiveButton(R.string.main_share_logs, (dialog, which) -> shareLog(this))
-                .setOnDismissListener(dialog -> ExitActivity.this.finish())
-                .show();
+        git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(
+                new AlertDialog.Builder(this)
+                        .setMessage(message)
+                        .setPositiveButton(R.string.main_share_logs, (dialog, which) -> shareLog(this))
+                        .setOnDismissListener(dialog -> ExitActivity.this.finish())
+                        .show());
     }
 
     @SuppressWarnings("unused") //used by native jre_launcher_new

@@ -54,6 +54,8 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
     private final Paint mLoginBarPaint = new Paint();
     private float mLoginStep;
 
+    private boolean mLoginError = false;
+
     class LoginExtraListener implements ExtraListener<String> {
         private final AuthType mAuthType;
 
@@ -63,6 +65,7 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
 
         @Override
         public boolean onValueSet(String key, @NonNull String value) {
+            mLoginError = false;
             mLoginBarPaint.setColor(getResources().getColor(R.color.minebutton_color));
             BackgroundLogin backgroundLogin = mAuthType.createAuth();
             backgroundLogin.createAccount(AccountSpinner.this, value);
@@ -196,13 +199,17 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
     @Override
     protected void onDraw(@NonNull Canvas canvas) {
         super.onDraw(canvas);
-        float bottom = getHeight() - mLoginBarPaint.getStrokeWidth()/2;
-        float lineFillPercent = (mLoginStep / mMaxSteps);
-        canvas.drawLine(0, bottom, lineFillPercent * getWidth(), bottom, mLoginBarPaint);
+        if (!mLoginError && mLoginStep >= mMaxSteps) return;
+        float pad = getResources().getDimensionPixelOffset(R.dimen._12sdp);
+        float bottom = getHeight() - mLoginBarPaint.getStrokeWidth();
+        float usableW = Math.max(0f, getWidth() - pad * 2f);
+        float lineFillPercent = Math.max(0f, Math.min(1f, mLoginStep / mMaxSteps));
+        canvas.drawLine(pad, bottom, pad + lineFillPercent * usableW, bottom, mLoginBarPaint);
     }
 
     @Override
     public void onLoginDone(Account account) {
+        mLoginError = false;
         mLoginStep = mMaxSteps;
         invalidate();
 
@@ -214,7 +221,8 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
 
     @Override
     public void onLoginError(Throwable errorMessage) {
-        mLoginBarPaint.setColor(Color.RED);
+        mLoginError = true;
+        mLoginBarPaint.setColor(getResources().getColor(R.color.glass_danger));
         invalidate();
 
         Context context = getContext();
@@ -300,6 +308,13 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
 
             ExtendedTextView textview = view.findViewById(R.id.account_item);
             ImageView deleteButton = view.findViewById(R.id.delete_account_button);
+            if (isDropDown) {
+                view.setBackgroundResource(position > 0 && position == getSelectedItemPosition()
+                        ? R.drawable.glass_list_item_selected
+                        : R.drawable.glass_list_selector);
+            } else {
+                view.setBackgroundColor(Color.TRANSPARENT);
+            }
 
             if(position == 0) {
                 // "Add account" button
@@ -312,6 +327,8 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
                 if(isDropDown || getCount() == 1) view.setOnClickListener(v-> createAccount());
                 return;
             }
+            view.setOnClickListener(null);
+            view.setClickable(false);
 
             if(isDropDown) {
                 deleteButton.setVisibility(View.VISIBLE);
@@ -343,15 +360,16 @@ public class AccountSpinner extends AppCompatSpinner implements LoginListener, A
         }
 
         private void showDeleteDialog(Context context, int position) {
-            new AlertDialog.Builder(context)
-                    .setMessage(R.string.warning_remove_account)
-                    .setPositiveButton(android.R.string.cancel, null)
-                    .setNeutralButton(R.string.global_delete, (dialog, which) -> {
-                        Account account = getItem(position);
-                        Accounts.delete(account);
-                        reload();
-                    })
-                    .show();
+            git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(
+                    new AlertDialog.Builder(context)
+                            .setMessage(R.string.warning_remove_account)
+                            .setPositiveButton(android.R.string.cancel, null)
+                            .setNeutralButton(R.string.global_delete, (dialog, which) -> {
+                                Account account = getItem(position);
+                                Accounts.delete(account);
+                                reload();
+                            })
+                            .show());
         }
     }
 }

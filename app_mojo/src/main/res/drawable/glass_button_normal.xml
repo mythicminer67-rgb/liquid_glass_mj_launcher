@@ -2,42 +2,23 @@
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#1F0F1116" />
-            <corners android:radius="26dp" />
-            <stroke android:width="1dp" android:color="#45FFFFFF" />
-        </shape>
-    </item>
-    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
-        <shape android:shape="rectangle">
-            <corners android:radius="25dp" />
+            <corners android:radius="20dp" />
             <gradient
                 android:angle="135"
-                android:startColor="#661A1E27"
-                android:centerColor="#5013171D"
-                android:endColor="#3D0C0E12" />
-            <stroke android:width="1dp" android:color="#3DFFFFFF" />
+                android:startColor="#28141C2D"
+                android:centerColor="#1A0D121F"
+                android:endColor="#22141B2D" />
+            <stroke android:width="0.85dp" android:color="#44FFFFFF" />
         </shape>
     </item>
-    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
+    <item>
         <shape android:shape="rectangle">
-            <corners android:radius="25dp" />
-            <gradient
-                android:angle="270"
-                android:startColor="#66FFFFFF"
-                android:centerColor="#10FFFFFF"
-                android:centerY="0.42"
-                android:endColor="#00FFFFFF" />
-        </shape>
-    </item>
-    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
-        <shape android:shape="rectangle">
-            <corners android:radius="25dp" />
+            <corners android:radius="20dp" />
             <gradient
                 android:angle="315"
-                android:startColor="#00FFFFFF"
-                android:centerColor="#1FFFFFFF"
-                android:centerY="0.5"
-                android:endColor="#00FFFFFF" />
+                android:startColor="#167DD3FC"
+                android:centerColor="#00FFFFFF"
+                android:endColor="#14A78BFA" />
         </shape>
     </item>
 </layer-list>

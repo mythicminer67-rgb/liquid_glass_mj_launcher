@@ -19,6 +19,7 @@
         android:layout_height="wrap_content"
         android:gravity="center"
         android:paddingEnd="5dp"
+        android:textColor="@color/secondary_text"
         android:text="@string/global_name"
 
         app:layout_constraintStart_toStartOf="parent"
@@ -28,6 +29,10 @@
         android:id="@+id/editName_editText"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/background_line"
+        android:textColor="@color/primary_text"
+        android:textColorHint="@color/tertiary_text"
         android:gravity="center"
         android:hint="Button Name"
         android:imeOptions="flagNoExtractUi"
@@ -272,9 +277,9 @@
     <Spinner
         android:id="@+id/editOrientation_spinner"
         android:layout_width="0dp"
-        android:layout_height="@dimen/_30sdp"
-        android:background="@android:color/transparent"
-
+        android:layout_height="@dimen/_38sdp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/glass_spinner"
 
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

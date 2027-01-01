@@ -2,37 +2,28 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
     android:background="@android:color/transparent"
-    android:paddingHorizontal="@dimen/fragment_padding_medium">
-
+    android:paddingHorizontal="@dimen/_14sdp">
 
     <TextView
         android:id="@+id/title_textview"
         style="@style/TextAppearance.AppCompat.Title"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:fontFamily="@font/noto_sans_bold"
+        android:textColor="@color/primary_text"
         android:textAlignment="center"
         android:gravity="center"
-        android:layout_marginTop="@dimen/padding_large"
+        android:layout_marginTop="@dimen/_14sdp"
         android:text="@string/forge_dl_select_version" />
 
     <View
         android:id="@+id/view"
         style="@style/ThickDivider"
         android:layout_width="match_parent"
-        android:layout_marginTop="@dimen/padding_large"
-        app:layout_constraintTop_toBottomOf="@+id/title_textview"
-        android:paddingBottom="@dimen/fragment_padding_medium"
-        />
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:text=""
-        android:textColor="@color/primary_text" />
+        android:layout_marginTop="@dimen/_10sdp"
+        android:layout_marginBottom="@dimen/_10sdp" />
 
     <ExpandableListView
         android:scrollbarThumbVertical="@color/minebutton_color"
@@ -40,29 +31,31 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:tag="mjglass:card:22"
-        android:padding="@dimen/_4sdp"
-        android:clipToPadding="false">
-
-    </ExpandableListView>
+        android:background="@drawable/glass_card"
+        android:tag="mjglass:card:20"
+        android:divider="@drawable/glass_divider"
+        android:dividerHeight="1dp"
+        android:childDivider="@drawable/glass_divider"
+        android:listSelector="@drawable/glass_list_selector"
+        android:padding="@dimen/_6sdp"
+        android:clipToPadding="false" />
 
     <LinearLayout
         android:id="@+id/mod_dl_retry_layout"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:paddingTop="@dimen/fragment_padding_medium"
-        android:paddingBottom="@dimen/fragment_padding_medium"
+        android:paddingVertical="@dimen/_8sdp"
         android:visibility="gone">
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="match_parent"
-            android:layout_marginStart="10dp"
+            android:layout_marginEnd="@dimen/_10sdp"
             android:layout_weight="1"
             android:gravity="center_vertical"
             android:text="@string/modloader_dl_failed_to_load_list"
-            android:textColor="#FFFF0000"
+            android:textColor="@color/glass_danger"
             android:textStyle="bold" />
 
         <Button
@@ -74,8 +67,9 @@
 
     <ProgressBar
         android:id="@+id/mod_dl_list_progress"
-        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+        style="@style/MojoLauncher.ProgressBar.Horizontal"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginVertical="@dimen/_8sdp"
         android:indeterminate="true" />
 </LinearLayout>

@@ -20,7 +20,7 @@ public class MirrorTamperedException extends Exception implements ContextExecuto
         builder.setMessage(Html.fromHtml(activity.getString(R.string.dl_tampered_manifest)));
         addButtons(builder);
         ShowErrorActivity.installRemoteDialogHandling(activity, builder);
-        builder.show();
+        git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(builder.show());
     }
 
     private void addButtons(AlertDialog.Builder builder) {

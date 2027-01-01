@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ (API 31+): genuine translucent Liquid Glass over real hardware window blur -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="12dp" android:insetRight="12dp"
+    android:insetTop="12dp" android:insetBottom="12dp">
+    <layer-list>
+        <item>
+            <shape android:shape="rectangle">
+                <corners android:radius="24dp" />
+                <gradient
+                    android:angle="135"
+                    android:startColor="#780E1424"
+                    android:centerColor="#68090D18"
+                    android:endColor="#74121728" />
+                <stroke android:width="0.9dp" android:color="#52FFFFFF" />
+            </shape>
+        </item>
+        <item>
+            <shape android:shape="rectangle">
+                <corners android:radius="24dp" />
+                <gradient
+                    android:angle="315"
+                    android:startColor="#1C7DD3FC"
+                    android:centerColor="#00FFFFFF"
+                    android:endColor="#18A78BFA" />
+            </shape>
+        </item>
+    </layer-list>
+</inset>

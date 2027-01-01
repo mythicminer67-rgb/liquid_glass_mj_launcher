@@ -4,7 +4,9 @@
     android:singleLine="true"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:paddingHorizontal="14dp"
+    android:textColor="@color/primary_text"
     android:ellipsize="marquee"
     android:textAlignment="inherit"
     android:gravity="center"
-    android:minHeight="48dp"/>
+    android:minHeight="48dp" />

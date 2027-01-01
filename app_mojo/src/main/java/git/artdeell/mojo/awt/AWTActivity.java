@@ -271,12 +271,13 @@ public class AWTActivity extends BaseActivity implements View.OnTouchListener {
     }
 
     private void finalErrorDialog(CharSequence msg) {
-        runOnUiThread(()-> new AlertDialog.Builder(this)
-                .setTitle(R.string.global_error)
-                .setMessage(msg)
-                .setPositiveButton(android.R.string.ok, (d,w)->this.finish())
-                .setCancelable(false)
-                .show());
+        runOnUiThread(()-> git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.global_error)
+                        .setMessage(msg)
+                        .setPositiveButton(android.R.string.ok, (d,w)->this.finish())
+                        .setCancelable(false)
+                        .show()));
     }
 
     @Override

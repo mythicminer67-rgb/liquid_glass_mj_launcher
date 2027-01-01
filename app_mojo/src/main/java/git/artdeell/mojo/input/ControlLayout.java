@@ -551,6 +551,7 @@ public class ControlLayout extends FrameLayout {
 					.setOnClickListener(new OnClickExitListener(dialog, edit, editorExitable));
 		});
 		dialog.show();
+		git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(dialog);
 	}
 
 	public void openLoadDialog() {
@@ -576,6 +577,7 @@ public class ControlLayout extends FrameLayout {
 		});
 		dialog.setView(flv);
 		dialog.show();
+		git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(dialog);
 	}
 
 	public void openSetDefaultDialog() {
@@ -601,6 +603,7 @@ public class ControlLayout extends FrameLayout {
 		});
 		dialog.setView(flv);
 		dialog.show();
+		git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(dialog);
 	}
 
 	public void openExitDialog(EditorExitable exitListener) {
@@ -609,7 +612,7 @@ public class ControlLayout extends FrameLayout {
 		builder.setMessage(R.string.customctrl_editor_exit_msg);
 		builder.setPositiveButton(R.string.global_yes, (d,w)->exitListener.exitEditor());
 		builder.setNegativeButton(R.string.global_no, (d,w)->{});
-		builder.show();
+		git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(builder.show());
 	}
 
 	// Copied from https://android.googlesource.com/platform/frameworks/base/+/master/core/java/android/widget/FrameLayout.java

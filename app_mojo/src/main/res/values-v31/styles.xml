@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 12+ (API 31+) real OS window background blur for floating dialogs & popups -->
+<resources>
+    <style name="MJ.LiquidGlass.AlertDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="android:windowBackground">@drawable/glass_dialog</item>
+        <item name="android:background">@android:color/transparent</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowBlurBehindEnabled">true</item>
+        <item name="android:windowBlurBehindRadius">28dp</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.34</item>
+        <item name="android:textColorPrimary">@color/primary_text</item>
+        <item name="android:textColorSecondary">@color/secondary_text</item>
+        <item name="android:textColorHint">@color/tertiary_text</item>
+        <item name="colorAccent">@color/glass_accent</item>
+        <item name="colorControlActivated">@color/glass_accent</item>
+        <item name="android:checkboxStyle">@style/MojoLauncher.CheckBox</item>
+        <item name="checkboxStyle">@style/MojoLauncher.CheckBox</item>
+        <item name="android:radioButtonStyle">@style/MojoLauncher.RadioButton</item>
+        <item name="radioButtonStyle">@style/MojoLauncher.RadioButton</item>
+        <item name="android:listChoiceIndicatorSingle">@drawable/glass_radiobutton</item>
+        <item name="android:listChoiceIndicatorMultiple">@drawable/glass_checkbox</item>
+        <item name="android:switchStyle">@style/MojoLauncher.Switch</item>
+        <item name="switchStyle">@style/MojoLauncher.Switch</item>
+        <item name="android:seekBarStyle">@style/MojoLauncher.SeekBar</item>
+        <item name="seekBarStyle">@style/MojoLauncher.SeekBar</item>
+        <item name="android:editTextStyle">@style/MJ.LiquidGlass.EditText</item>
+        <item name="android:listViewStyle">@style/MJ.LiquidGlass.ListView</item>
+        <item name="buttonBarPositiveButtonStyle">@style/MJ.LiquidGlass.Button.Borderless</item>
+        <item name="buttonBarNegativeButtonStyle">@style/MJ.LiquidGlass.Button.Borderless</item>
+        <item name="buttonBarNeutralButtonStyle">@style/MJ.LiquidGlass.Button.Borderless</item>
+    </style>
+</resources>

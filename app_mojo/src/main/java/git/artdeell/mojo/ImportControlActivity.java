@@ -49,6 +49,7 @@ public class ImportControlActivity extends Activity {
         }
 
         setContentView(R.layout.activity_import_control);
+        git.artdeell.mojo.ui.glass.GlassHelper.apply(this);
         mEditText = findViewById(R.id.editText_import_control_file_name);
     }
 

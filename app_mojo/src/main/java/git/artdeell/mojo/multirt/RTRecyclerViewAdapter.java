@@ -96,11 +96,12 @@ public class RTRecyclerViewAdapter extends PackageAdapter<RTRecyclerViewAdapter.
             if (mCurrentRuntime == null) return;
 
             if(MultiRTUtils.getRuntimes().size() < 2) {
-                new AlertDialog.Builder(mContext)
-                        .setTitle(R.string.global_error)
-                        .setMessage(R.string.multirt_config_removeerror_last)
-                        .setPositiveButton(android.R.string.ok,(adapter, which)->adapter.dismiss())
-                        .show();
+                git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(
+                        new AlertDialog.Builder(mContext)
+                                .setTitle(R.string.global_error)
+                                .setMessage(R.string.multirt_config_removeerror_last)
+                                .setPositiveButton(android.R.string.ok,(adapter, which)->adapter.dismiss())
+                                .show());
                 return;
             }
 

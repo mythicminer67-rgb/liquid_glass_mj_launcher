@@ -3,6 +3,8 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:paddingHorizontal="@dimen/_8sdp"
+    android:paddingBottom="@dimen/_8sdp"
     android:orientation="vertical">
 
     <git.artdeell.mojo.imgcropper.CropperView
@@ -10,46 +12,51 @@
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        android:layout_marginStart="@dimen/padding_medium"
-        android:layout_marginTop="@dimen/padding_moderate"
-        android:layout_marginEnd="@dimen/padding_medium"
-        android:layout_marginBottom="@dimen/padding_moderate" />
+        android:layout_margin="@dimen/_8sdp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
-        android:layout_marginTop="@dimen/padding_medium"
-        android:layout_marginStart="@dimen/padding_medium"
-        android:layout_marginEnd="@dimen/padding_medium"
-        android:layout_marginBottom="@dimen/padding_medium"
-        android:dividerPadding="3dp">
+        android:layout_marginHorizontal="@dimen/_8sdp"
+        android:layout_marginBottom="@dimen/_6sdp">
+
         <ToggleButton
             android:id="@+id/crop_dialog_hlock"
             android:layout_weight="1"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="3dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/button_flat_toggle"
+            android:textColor="@color/primary_text"
             android:textOn="@string/cropper_lock_horizontal"
-            android:textOff="@string/cropper_lock_horizontal"/>
+            android:textOff="@string/cropper_lock_horizontal" />
+
         <ToggleButton
             android:id="@+id/crop_dialog_vlock"
             android:layout_weight="1"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginEnd="3dp"
+            android:layout_height="40dp"
+            android:layout_marginEnd="6dp"
+            android:background="@drawable/button_flat_toggle"
+            android:textColor="@color/primary_text"
             android:textOn="@string/cropper_lock_vertical"
-            android:textOff="@string/cropper_lock_vertical"/>
+            android:textOff="@string/cropper_lock_vertical" />
+
         <Button
             android:id="@+id/crop_dialog_reset"
             android:layout_weight="1"
             android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:text="@string/cropper_reset"/>
+            android:layout_height="40dp"
+            android:background="@drawable/glass_button"
+            android:textColor="@color/primary_text"
+            android:text="@string/cropper_reset" />
     </LinearLayout>
+
     <ProgressBar
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+        style="@style/MojoLauncher.ProgressBar.Horizontal"
         android:id="@+id/crop_dialog_progressbar"
-        android:indeterminate="true"/>
+        android:indeterminate="true" />
 </LinearLayout>

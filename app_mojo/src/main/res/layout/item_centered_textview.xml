@@ -4,6 +4,9 @@
     android:singleLine="true"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:minHeight="42dp"
+    android:paddingHorizontal="12dp"
+    android:textColor="@color/primary_text"
     android:ellipsize="marquee"
     android:textAlignment="inherit"
-    android:gravity="center"/>
+    android:gravity="center" />

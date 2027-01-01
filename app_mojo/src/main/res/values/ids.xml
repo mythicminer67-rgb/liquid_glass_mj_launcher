@@ -3,4 +3,5 @@
     <item name="tag_glass_press_anim" type="id" />
     <item name="tag_glass_bound" type="id" />
     <item name="tag_glass_tracker" type="id" />
+    <item name="tag_glass_dialog_btn" type="id" />
 </resources>

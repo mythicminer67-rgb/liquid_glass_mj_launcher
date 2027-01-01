@@ -2,15 +2,13 @@ package git.artdeell.mojo.instances;
 
 import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.BaseAdapter;
 
-import androidx.core.graphics.ColorUtils;
-
 import git.artdeell.mojo.R;
-
 import git.artdeell.mojo.Tools;
 
 import fr.spse.extended_view.ExtendedTextView;
@@ -23,32 +21,25 @@ public class InstanceAdapter extends BaseAdapter {
     private int mSelectionIndex;
     private final InstanceAdapterExtra[] mExtraEntires;
 
-
     public InstanceAdapter(InstanceAdapterExtra[] extraEntries) {
-        if(extraEntries == null) extraEntries = new InstanceAdapterExtra[0];
+        if (extraEntries == null) extraEntries = new InstanceAdapterExtra[0];
         mExtraEntires = extraEntries;
     }
-    /**
-     * @return how much entries (both instances and extra adapter entries) are in the adapter right now
-     */
+
     @Override
     public int getCount() {
-        if(mInstances == null) return mExtraEntires.length;
+        if (mInstances == null) return mExtraEntires.length;
         return mInstances.list.size() + mExtraEntires.length;
     }
-    /**
-     * Gets the adapter entry at a given index
-     * @param position index to retrieve
-     * @return Instance, ProfileAdapterExtra or null
-     */
+
     @Override
     public Object getItem(int position) {
-        if(mInstances == null) return mExtraEntires[position];
+        if (mInstances == null) return mExtraEntires[position];
         int instanceListSize = mInstances.list.size();
         int extraPosition = position - instanceListSize;
-        if(position < instanceListSize) {
+        if (position < instanceListSize) {
             return mInstances.list.get(position);
-        }else if(extraPosition >= 0 && extraPosition < mExtraEntires.length){
+        } else if (extraPosition >= 0 && extraPosition < mExtraEntires.length) {
             return mExtraEntires[extraPosition];
         }
         return null;
@@ -62,21 +53,22 @@ public class InstanceAdapter extends BaseAdapter {
     @Override
     public View getView(int position, View convertView, ViewGroup parent) {
         View v = convertView;
-        if (v == null) v = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_version_profile_layout,parent,false);
+        if (v == null) {
+            v = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_version_profile_layout, parent, false);
+        }
         setView(v, position, true);
         return v;
     }
 
     public void setViewInstance(View v, DisplayInstance i, int idx, boolean displaySelection) {
         ExtendedTextView extendedTextView = (ExtendedTextView) v;
+        extendedTextView.setSingleLine(true);
+        extendedTextView.setMaxLines(1);
+        extendedTextView.setEllipsize(TextUtils.TruncateAt.END);
+        extendedTextView.setTextColor(v.getResources().getColor(R.color.primary_text));
 
-        //MinecraftProfile minecraftProfile = mProfiles.get(nm);
-        //if(minecraftProfile == null) minecraftProfile = dummy;
         Drawable cachedIcon = InstanceIconProvider.fetchIcon(v.getResources(), i);
         extendedTextView.setCompoundDrawablesRelative(cachedIcon, null, extendedTextView.getCompoundsDrawables()[2], null);
-
-        // Historically, the profile name "New" was hardcoded as the default profile name
-        // We consider "New" the same as putting no name at all
 
         String profileName = Tools.validOrNullString(i.name);
         String versionName = Tools.validOrNullString(i.versionId);
@@ -90,29 +82,38 @@ public class InstanceAdapter extends BaseAdapter {
             extendedTextView.setText(profileName);
         else if (versionName != null && profileName == null)
             extendedTextView.setText(versionName);
-        else extendedTextView.setText(String.format("%s - %s", profileName, versionName));
+        else
+            extendedTextView.setText(String.format("%s - %s", profileName, versionName));
 
-        // Set selected background if needed
-        if(idx == mSelectionIndex && displaySelection) {
-            extendedTextView.setBackgroundColor(ColorUtils.setAlphaComponent(Color.WHITE, 60));
-        }else {
+        // Only style row selection inside the popup list; preserve GlassDrawable on the spinner button itself.
+        if (displaySelection) {
+            if (idx == mSelectionIndex) {
+                extendedTextView.setBackgroundResource(R.drawable.glass_list_item_selected);
+            } else {
+                extendedTextView.setBackgroundColor(Color.TRANSPARENT);
+            }
+        }
+    }
+
+    public void setViewExtra(View v, InstanceAdapterExtra extra, boolean displaySelection) {
+        ExtendedTextView extendedTextView = (ExtendedTextView) v;
+        extendedTextView.setSingleLine(true);
+        extendedTextView.setMaxLines(1);
+        extendedTextView.setEllipsize(TextUtils.TruncateAt.END);
+        extendedTextView.setTextColor(v.getResources().getColor(R.color.primary_text));
+        extendedTextView.setCompoundDrawablesRelative(extra.icon, null, extendedTextView.getCompoundsDrawables()[2], null);
+        extendedTextView.setText(extra.name);
+        if (displaySelection) {
             extendedTextView.setBackgroundColor(Color.TRANSPARENT);
         }
     }
 
-    public void setViewExtra(View v, InstanceAdapterExtra extra) {
-        ExtendedTextView extendedTextView = (ExtendedTextView) v;
-        extendedTextView.setCompoundDrawablesRelative(extra.icon, null, extendedTextView.getCompoundsDrawables()[2], null);
-        extendedTextView.setText(extra.name);
-        extendedTextView.setBackgroundColor(Color.TRANSPARENT);
-    }
-
     public void setView(View v, int index, boolean displaySelection) {
         Object object = getItem(index);
-        if(object instanceof DisplayInstance) {
+        if (object instanceof DisplayInstance) {
             setViewInstance(v, (DisplayInstance) object, index, displaySelection);
-        }else if(object instanceof InstanceAdapterExtra) {
-            setViewExtra(v, (InstanceAdapterExtra) object);
+        } else if (object instanceof InstanceAdapterExtra) {
+            setViewExtra(v, (InstanceAdapterExtra) object, displaySelection);
         }
     }
 

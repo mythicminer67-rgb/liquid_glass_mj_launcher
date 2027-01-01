@@ -55,12 +55,13 @@ public class CropperUtils {
     private static void openCropperDialog(Context context, Uri selectedUri,
                                           final CropperReceiver cropperReceiver) {
         ContentResolver contentResolver = context.getContentResolver();
-        AlertDialog dialog = new AlertDialog.Builder(context)
-                .setTitle(R.string.cropper_title)
-                .setView(R.layout.dialog_cropper)
-                .setPositiveButton(android.R.string.ok, null)
-                .setNegativeButton(android.R.string.cancel, null)
-                .show();
+        AlertDialog dialog = git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(
+                new AlertDialog.Builder(context)
+                        .setTitle(R.string.cropper_title)
+                        .setView(R.layout.dialog_cropper)
+                        .setPositiveButton(android.R.string.ok, null)
+                        .setNegativeButton(android.R.string.cancel, null)
+                        .show());
         CropperView cropImageView = dialog.findViewById(R.id.crop_dialog_view);
         View finishProgressBar = dialog.findViewById(R.id.crop_dialog_progressbar);
         assert cropImageView != null;

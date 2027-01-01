@@ -1,24 +1,43 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical">
+    android:background="@android:color/transparent">
 
-    <ImageView
-        android:layout_width="@dimen/_128sdp"
-        android:layout_height="@dimen/_128sdp"
-        android:adjustViewBounds="true"
-        android:src="@drawable/storage_alert" />
+    <git.artdeell.mojo.ui.glass.GlassBackgroundView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
 
-    <TextView
-        android:layout_width="wrap_content"
+    <git.artdeell.mojo.ui.glass.GlassSurface
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingStart="@dimen/_8sdp"
-        android:paddingTop="@dimen/_10sdp"
-        android:paddingEnd="@dimen/_8sdp"
-        android:text="@string/storage_required"
-        android:gravity="center"/>
-</LinearLayout>
+        android:layout_gravity="center"
+        android:layout_marginHorizontal="@dimen/_16sdp"
+        app:glassRadius="24dp"
+        app:glassVariant="panel">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/_20sdp">
+
+            <ImageView
+                android:layout_width="@dimen/_96sdp"
+                android:layout_height="@dimen/_96sdp"
+                android:adjustViewBounds="true"
+                android:src="@drawable/storage_alert" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingTop="@dimen/_12sdp"
+                android:text="@string/storage_required"
+                android:textColor="@color/primary_text"
+                android:textSize="@dimen/_13ssp"
+                android:gravity="center" />
+        </LinearLayout>
+    </git.artdeell.mojo.ui.glass.GlassSurface>
+</FrameLayout>

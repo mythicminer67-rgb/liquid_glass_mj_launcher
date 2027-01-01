@@ -67,6 +67,16 @@ public class LauncherActivity extends BaseActivity {
             // MJ Liquid Glass: restyle freshly added fragment views (scroll position safe, posted)
             mSettingsButton.post(() -> git.artdeell.mojo.ui.glass.GlassHelper.apply(LauncherActivity.this));
         }
+
+        @Override
+        public void onFragmentStarted(@NonNull FragmentManager fm, @NonNull Fragment f) {
+            if (f instanceof androidx.fragment.app.DialogFragment) {
+                android.app.Dialog dialog = ((androidx.fragment.app.DialogFragment) f).getDialog();
+                if (dialog != null) {
+                    git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(dialog);
+                }
+            }
+        }
     };
 
     /* Listener for the back button in settings */
@@ -302,24 +312,26 @@ public class LauncherActivity extends BaseActivity {
             Intent i = getPackageManager().getLaunchIntentForPackage(s);
             if(i == null) continue;
             Tools.runOnUiThread(() ->
-                    new AlertDialog.Builder(this)
-                        .setTitle(R.string.migration_progress_warning_title)
-                        .setMessage(R.string.migration_notice)
-                        .setPositiveButton(android.R.string.ok, (d, button) -> LauncherPreferences.DEFAULT_PREF.edit().putBoolean("migrationNotice", false).apply())
-                        .setOnDismissListener(d -> LauncherPreferences.PREF_MIGRATION_NOTICE = false)
-                        .show());
+                    git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(
+                            new AlertDialog.Builder(this)
+                                .setTitle(R.string.migration_progress_warning_title)
+                                .setMessage(R.string.migration_notice)
+                                .setPositiveButton(android.R.string.ok, (d, button) -> LauncherPreferences.DEFAULT_PREF.edit().putBoolean("migrationNotice", false).apply())
+                                .setOnDismissListener(d -> LauncherPreferences.PREF_MIGRATION_NOTICE = false)
+                                .show()));
             break;
         }
     }
 
     private void showNotificationPermissionReasoning() {
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.notification_permission_dialog_title)
-                .setMessage(R.string.notification_permission_dialog_text)
-                .setPositiveButton(android.R.string.ok, (d, w) ->
-                        askForPermission(33, Manifest.permission.POST_NOTIFICATIONS))
-                .setNegativeButton(android.R.string.cancel, (d, w)-> handleNoNotificationPermission())
-                .show();
+        git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.notification_permission_dialog_title)
+                        .setMessage(R.string.notification_permission_dialog_text)
+                        .setPositiveButton(android.R.string.ok, (d, w) ->
+                                askForPermission(33, Manifest.permission.POST_NOTIFICATIONS))
+                        .setNegativeButton(android.R.string.cancel, (d, w)-> handleNoNotificationPermission())
+                        .show());
     }
 
     private void handleNoNotificationPermission() {

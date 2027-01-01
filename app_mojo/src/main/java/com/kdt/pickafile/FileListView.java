@@ -76,6 +76,9 @@ public class FileListView extends LinearLayout
         setOrientation(VERTICAL);
 
         mainLv = new ListView(context);
+        mainLv.setDivider(context.getResources().getDrawable(git.artdeell.mojo.R.drawable.glass_divider, context.getTheme()));
+        mainLv.setDividerHeight(Math.max(1, (int) context.getResources().getDisplayMetrics().density));
+        mainLv.setSelector(git.artdeell.mojo.R.drawable.glass_list_selector);
 
         mainLv.setOnItemClickListener((p1, p2, p3, p4) -> {
             // TODO: Implement this method

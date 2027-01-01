@@ -1,42 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- MJ Liquid Glass: luminous translucent primary action (Play) -->
+<!-- MJ Liquid Glass: refined translucent sapphire-cyan-violet primary action pill -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
-            <solid android:color="#2658D7FF" />
-            <corners android:radius="32dp" />
-            <stroke android:width="1dp" android:color="#66A9EDFF" />
-        </shape>
-    </item>
-    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
-        <shape android:shape="rectangle">
-            <corners android:radius="31dp" />
+            <corners android:radius="24dp" />
             <gradient
                 android:angle="135"
-                android:startColor="#9E7FE8FF"
-                android:centerColor="#8A4DB8F2"
-                android:endColor="#8A9C86FF" />
-            <stroke android:width="1dp" android:color="#B3FFFFFF" />
+                android:startColor="#54257BE8"
+                android:centerColor="#442FA6F0"
+                android:endColor="#4E6366F1" />
+            <stroke android:width="0.9dp" android:color="#78BCEBFF" />
         </shape>
     </item>
-    <item android:bottom="1dp" android:left="1dp" android:right="1dp" android:top="1dp">
+    <item>
         <shape android:shape="rectangle">
-            <corners android:radius="31dp" />
+            <corners android:radius="24dp" />
             <gradient
                 android:angle="270"
-                android:startColor="#8CFFFFFF"
-                android:centerColor="#1FFFFFFF"
-                android:centerY="0.42"
-                android:endColor="#00FFFFFF" />
-        </shape>
-    </item>
-    <item android:bottom="1dp" android:left="2dp" android:right="2dp" android:top="1dp">
-        <shape android:shape="rectangle">
-            <corners android:radius="30dp" />
-            <gradient
-                android:angle="315"
-                android:startColor="#00FFFFFF"
-                android:centerColor="#52FFFFFF"
+                android:startColor="#24FFFFFF"
+                android:centerColor="#08FFFFFF"
                 android:centerY="0.45"
                 android:endColor="#00FFFFFF" />
         </shape>

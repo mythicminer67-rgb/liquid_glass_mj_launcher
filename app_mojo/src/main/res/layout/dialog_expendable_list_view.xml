@@ -3,6 +3,10 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/expendable_list_view"
     android:layout_width="match_parent"
-    android:layout_height="@dimen/_200sdp">
-
-</ExpandableListView>
+    android:layout_height="@dimen/_220sdp"
+    android:padding="@dimen/_8sdp"
+    android:clipToPadding="false"
+    android:divider="@drawable/glass_divider"
+    android:dividerHeight="1dp"
+    android:childDivider="@drawable/glass_divider"
+    android:listSelector="@drawable/glass_list_selector" />

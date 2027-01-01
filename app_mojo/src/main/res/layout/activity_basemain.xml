@@ -70,38 +70,43 @@
 			android:id="@+id/main_loading_screen"
 			android:layout_width="match_parent"
 			android:layout_height="match_parent"
-			android:background="#BB000000"
-			android:visibility="visible"
-			>
+			android:background="#CC05070D"
+			android:visibility="visible">
 
 			<LinearLayout
-				android:layout_width="match_parent"
+				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:layout_marginBottom="16dp"
 				android:layout_gravity="center"
+				android:background="@drawable/glass_panel"
 				android:gravity="center"
-				android:orientation="vertical">
+				android:orientation="vertical"
+				android:paddingHorizontal="28dp"
+				android:paddingVertical="22dp">
 
 				<ProgressBar
 					android:id="@+id/main_loading_screen_progress"
-					android:layout_width="24dp"
-					android:layout_height="24dp"
+					android:layout_width="28dp"
+					android:layout_height="28dp"
+					android:indeterminateTint="@color/glass_accent"
 					android:indeterminate="true" />
 
 				<TextView
 					android:id="@+id/main_loading_screen_text"
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
+					android:layout_marginTop="10dp"
+					android:fontFamily="@font/noto_sans_bold"
 					android:text="@string/loading_screen_title"
-					android:textColor="@android:color/white"
+					android:textColor="@color/primary_text"
 					android:textSize="16sp" />
 
 				<TextView
 					android:id="@+id/main_loading_screen_warning"
 					android:layout_width="wrap_content"
 					android:layout_height="wrap_content"
+					android:layout_marginTop="4dp"
 					android:text="@string/loading_screen_warning"
-					android:textColor="@android:color/darker_gray"
+					android:textColor="@color/secondary_text"
 					android:textSize="12sp" />
 			</LinearLayout>
 		</FrameLayout>
@@ -116,10 +121,16 @@
 	</FrameLayout>
 
 	<ListView
-		android:layout_width="200dp"
+		android:layout_width="220dp"
 		android:layout_height="match_parent"
 		android:layout_gravity="right"
-		android:background="?attr/colorBackgroundFloating"
+		android:paddingVertical="10dp"
+		android:paddingHorizontal="6dp"
+		android:clipToPadding="false"
+		android:divider="@drawable/glass_divider"
+		android:dividerHeight="1dp"
+		android:listSelector="@drawable/glass_list_selector"
+		android:background="@drawable/glass_popup_panel"
 		android:fitsSystemWindows="false"
 		android:id="@+id/main_navigation_view"/>
 

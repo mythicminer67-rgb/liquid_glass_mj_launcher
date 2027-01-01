@@ -85,11 +85,11 @@ public class ProgressLayout extends ConstraintLayout implements View.OnClickList
         mLinearLayout = findViewById(R.id.progress_linear_layout);
         mTaskNumberDisplayer = findViewById(R.id.progress_textview);
         mFlipArrow = findViewById(R.id.progress_flip_arrow);
-        // MJ Liquid Glass: real frosted floating task bar sampled from the ambient backdrop.
+        // MJ Liquid Glass: clear frosted floating task bar sampled from the ambient backdrop.
         git.artdeell.mojo.ui.glass.GlassHelper.applyGlassBackground(this,
-                git.artdeell.mojo.ui.glass.GlassDrawable.Variant.CARD, 24f);
-        int padH = getResources().getDimensionPixelOffset(R.dimen._2sdp);
-        int padV = getResources().getDimensionPixelOffset(R.dimen.padding_tiny);
+                git.artdeell.mojo.ui.glass.GlassDrawable.Variant.CARD, 20f);
+        int padH = getResources().getDimensionPixelOffset(R.dimen._4sdp);
+        int padV = getResources().getDimensionPixelOffset(R.dimen._4sdp);
         setPadding(padH, padV, padH, padV);
         setClickable(true);
         setOnClickListener(this);

@@ -1,6 +1,5 @@
 package git.artdeell.mojo.fragments;
 
-import android.app.AlertDialog;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
@@ -11,6 +10,7 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 
 import com.kdt.pickafile.FileListView;
@@ -61,19 +61,20 @@ public class FileSelectorFragment extends Fragment {
 
         mCreateFolderButton.setOnClickListener(v -> {
             final EditText editText = new EditText(getContext());
-            new AlertDialog.Builder(getContext())
-                    .setTitle(R.string.folder_dialog_insert_name)
-                    .setView(editText)
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .setPositiveButton(R.string.folder_dialog_create, (dialog, which) -> {
-                        File folder = new File(mFileListView.getFullPath(), editText.getText().toString());
-                        boolean success = folder.mkdir();
-                        if(success){
-                            mFileListView.listFileAt(new File(mFileListView.getFullPath(),editText.getText().toString()));
-                        }else{
-                            mFileListView.refreshPath();
-                        }
-                    }).show();
+            git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(
+                    new AlertDialog.Builder(requireContext())
+                            .setTitle(R.string.folder_dialog_insert_name)
+                            .setView(editText)
+                            .setNegativeButton(android.R.string.cancel, null)
+                            .setPositiveButton(R.string.folder_dialog_create, (dialog, which) -> {
+                                File folder = new File(mFileListView.getFullPath(), editText.getText().toString());
+                                boolean success = folder.mkdir();
+                                if(success){
+                                    mFileListView.listFileAt(new File(mFileListView.getFullPath(),editText.getText().toString()));
+                                }else{
+                                    mFileListView.refreshPath();
+                                }
+                            }).show());
         });
 
         mSelectFolderButton.setOnClickListener(v -> {

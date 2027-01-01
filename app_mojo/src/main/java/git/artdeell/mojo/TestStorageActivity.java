@@ -47,11 +47,12 @@ public class TestStorageActivity extends Activity {
 
     private void showRerequestDialog() {
         if(mPermissionRequestDialog != null) mPermissionRequestDialog.dismiss();
-        mPermissionRequestDialog = new AlertDialog.Builder(this)
-                .setTitle(R.string.global_error)
-                .setMessage(R.string.toast_permission_denied)
-                .setPositiveButton(android.R.string.ok,(d,i)->requestStoragePermission())
-                .show();
+        mPermissionRequestDialog = git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(
+                new AlertDialog.Builder(this)
+                        .setTitle(R.string.global_error)
+                        .setMessage(R.string.toast_permission_denied)
+                        .setPositiveButton(android.R.string.ok,(d,i)->requestStoragePermission())
+                        .show());
     }
 
     @Override

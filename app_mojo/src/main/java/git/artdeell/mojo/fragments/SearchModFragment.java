@@ -236,5 +236,6 @@ public class SearchModFragment extends Fragment implements ModItemAdapter.Search
         });
 
         dialog.show();
+        git.artdeell.mojo.ui.glass.GlassHelper.applyToDialog(dialog);
     }
 }

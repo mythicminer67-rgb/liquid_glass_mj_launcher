@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:enterFadeDuration="90"
+    android:exitFadeDuration="180">
+    <item android:state_pressed="true">
+        <shape android:shape="rectangle">
+            <corners android:radius="14dp" />
+            <gradient
+                android:angle="135"
+                android:startColor="#3D38BDF8"
+                android:endColor="#336366F1" />
+            <stroke android:width="0.8dp" android:color="#667DD3FC" />
+        </shape>
+    </item>
+    <item android:state_activated="true" android:drawable="@drawable/glass_list_item_selected" />
+    <item android:state_selected="true" android:drawable="@drawable/glass_list_item_selected" />
+    <item android:drawable="@android:color/transparent" />
+</selector>

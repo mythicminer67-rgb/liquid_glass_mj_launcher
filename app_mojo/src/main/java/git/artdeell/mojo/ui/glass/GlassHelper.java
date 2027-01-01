@@ -20,9 +20,14 @@ import android.view.WindowManager;
 import android.view.animation.DecelerateInterpolator;
 import android.view.animation.OvershootInterpolator;
 import android.widget.Button;
+import android.widget.CheckBox;
 import android.widget.CompoundButton;
+import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.PopupWindow;
 import android.widget.SeekBar;
+import android.widget.Spinner;
+import android.widget.ToggleButton;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -33,15 +38,9 @@ import java.util.Map;
 import git.artdeell.mojo.R;
 
 /**
- * MJ Liquid Glass: applies the real frosted glass treatment across launcher screens without
- * touching the Minecraft runtime logic.
- *
- * <p>Any view carrying an {@code mjglass:variant:radius} tag, any view whose XML background is
- * one of the legacy glass drawables, and standard buttons automatically receive a
- * {@link GlassDrawable} that samples the genuine blurred backdrop at the view's current
- * on-screen position (tracked every frame so scrolling and sliding panels stay aligned).
- * Buttons get a springy press animation, switches swell on release, and standard buttons and
- * icon buttons are upgraded to luminous glass.</p>
+ * MJ Liquid Glass: applies genuine frosted &amp; refractive Liquid Glass across all launcher
+ * screens, menus, dialogs, popups, inputs, switches, sliders, checkboxes, and buttons without
+ * touching the Minecraft launching or runtime logic.
  */
 public final class GlassHelper {
     public static final String TAG_GLASS_SKIP = "mj_glass_skip";
@@ -49,6 +48,7 @@ public final class GlassHelper {
 
     private static final DecelerateInterpolator PRESS_INTERPOLATOR = new DecelerateInterpolator(2.6f);
     private static final OvershootInterpolator SPRING_INTERPOLATOR = new OvershootInterpolator(2.1f);
+    private static final OvershootInterpolator POUR_INTERPOLATOR = new OvershootInterpolator(1.35f);
 
     private GlassHelper() {}
 
@@ -63,20 +63,16 @@ public final class GlassHelper {
     }
 
     public static void apply(@NonNull Activity activity) {
-        // Refresh the device quality tier (follows Battery Saver / low-RAM) and ask for the
-        // highest display refresh rate available at the current resolution so animations and
-        // scrolling run at 90/120 Hz instead of being capped to 60 Hz.
         GlassQuality.refresh(activity);
         enableHighRefreshRate(activity);
         View root = activity.findViewById(android.R.id.content);
         if (root == null) return;
-        Map<android.graphics.drawable.Drawable.ConstantState, GlassSpec> xmlGlass = buildXmlGlassMap(activity);
+        Map<Drawable.ConstantState, GlassSpec> xmlGlass = buildXmlGlassMap(activity);
         applyToInternal(root, activity, xmlGlass, true);
     }
 
     /**
      * Requests the highest supported display mode for this activity's window.
-     * Best-effort: silently ignored on devices/ROMs that do not honour the hint.
      */
     @SuppressWarnings("deprecation")
     public static void enableHighRefreshRate(@NonNull Activity activity) {
@@ -112,7 +108,7 @@ public final class GlassHelper {
             }
             if (changed) window.setAttributes(lp);
         } catch (Throwable ignored) {
-            // Keep the system default refresh rate if the device rejects the request.
+            // Keep system default refresh rate.
         }
     }
 
@@ -121,20 +117,110 @@ public final class GlassHelper {
     }
 
     public static void applyTo(@NonNull View root, @NonNull Context context) {
-        Map<android.graphics.drawable.Drawable.ConstantState, GlassSpec> xmlGlass = buildXmlGlassMap(context);
+        Map<Drawable.ConstantState, GlassSpec> xmlGlass = buildXmlGlassMap(context);
         applyToInternal(root, context, xmlGlass, true);
     }
 
-    /** Applies spring press animations only (used for dialog windows). */
-    public static void applyToDialog(@NonNull Dialog dialog) {
-        View decor = dialog.getWindow() != null ? dialog.getWindow().getDecorView() : null;
-        if (decor != null) applyToInternal(decor, dialog.getContext(), null, false);
+    /**
+     * Applies Android 12+ real window background blur, translucent Liquid Glass window chrome,
+     * spring entry animation, and glass control styling to any Dialog / AlertDialog.
+     */
+    @NonNull
+    public static <T extends Dialog> T applyToDialog(@NonNull T dialog) {
+        Window window = dialog.getWindow();
+        if (window != null) {
+            styleDialogWindow(window, dialog.getContext());
+            View decor = window.getDecorView();
+            if (decor != null) {
+                applyToInternal(decor, dialog.getContext(), null, false);
+                animatePourIn(decor);
+            }
+        }
+        return dialog;
+    }
+
+    /**
+     * Applies Liquid Glass background blur (API 31+) and translucent dialog framing to a Window.
+     */
+    public static void styleDialogWindow(@Nullable Window window, @NonNull Context context) {
+        if (window == null) return;
+        try {
+            boolean crossWindowBlur = false;
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                WindowManager wm = window.getWindowManager();
+                crossWindowBlur = wm != null && wm.isCrossWindowBlurEnabled();
+            }
+            if (crossWindowBlur) {
+                window.setBackgroundDrawableResource(R.drawable.glass_dialog);
+                float density = context.getResources().getDisplayMetrics().density;
+                styleWindowBlur(window, Math.round(48f * density), Math.round(24f * density));
+                window.setDimAmount(0.32f);
+            } else {
+                android.graphics.drawable.InsetDrawable fallback = new android.graphics.drawable.InsetDrawable(
+                        GlassTintDrawable.createDialogFallback(context),
+                        Math.round(12f * context.getResources().getDisplayMetrics().density));
+                window.setBackgroundDrawable(fallback);
+                window.setDimAmount(0.45f);
+            }
+        } catch (Throwable ignored) {
+            // Keep fallback drawable.
+        }
+    }
+
+    /**
+     * Enables real hardware background blur on Android 12+ (API 31+) for floating windows.
+     */
+    public static void styleWindowBlur(@Nullable Window window, int bgBlurRadiusPx, int behindBlurRadiusPx) {
+        if (window == null || Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return;
+        try {
+            if (bgBlurRadiusPx > 0) {
+                window.setBackgroundBlurRadius(bgBlurRadiusPx);
+            }
+            if (behindBlurRadiusPx > 0) {
+                window.addFlags(WindowManager.LayoutParams.FLAG_BLUR_BEHIND);
+                WindowManager.LayoutParams lp = window.getAttributes();
+                lp.setBlurBehindRadius(behindBlurRadiusPx);
+                window.setAttributes(lp);
+            }
+        } catch (Throwable ignored) {
+            // Ignore on devices that disable cross-window blur.
+        }
+    }
+
+    /**
+     * Applies Liquid Glass popup framing and a springy "pour out" animation to a PopupWindow.
+     */
+    public static void applyToPopupWindow(@NonNull PopupWindow popupWindow, @NonNull Context context) {
+        popupWindow.setBackgroundDrawable(context.getResources().getDrawable(R.drawable.glass_popup_panel, context.getTheme()));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.LOLLIPOP) {
+            popupWindow.setElevation(12f * context.getResources().getDisplayMetrics().density);
+        }
+        View content = popupWindow.getContentView();
+        if (content != null) {
+            applyTo(content, context);
+            animatePourIn(content);
+        }
+    }
+
+    private static void animatePourIn(@NonNull final View view) {
+        view.setAlpha(0f);
+        view.setScaleX(0.94f);
+        view.setScaleY(0.94f);
+        view.animate().cancel();
+        view.animate()
+                .alpha(1f)
+                .scaleX(1f)
+                .scaleY(1f)
+                .setDuration(260)
+                .setInterpolator(POUR_INTERPOLATOR)
+                .start();
     }
 
     private static void applyToInternal(@NonNull View root, @NonNull Context context,
-                                        @Nullable Map<android.graphics.drawable.Drawable.ConstantState, GlassSpec> xmlGlass,
+                                        @Nullable Map<Drawable.ConstantState, GlassSpec> xmlGlass,
                                         boolean allowRuntimeGlass) {
         if (root instanceof ViewGroup) {
+            styleView(root, context, xmlGlass, allowRuntimeGlass);
             applyRecursive((ViewGroup) root, context, xmlGlass, allowRuntimeGlass);
         } else {
             styleView(root, context, xmlGlass, allowRuntimeGlass);
@@ -142,7 +228,7 @@ public final class GlassHelper {
     }
 
     private static void applyRecursive(ViewGroup parent, Context context,
-                                       @Nullable Map<android.graphics.drawable.Drawable.ConstantState, GlassSpec> xmlGlass,
+                                       @Nullable Map<Drawable.ConstantState, GlassSpec> xmlGlass,
                                        boolean allowRuntimeGlass) {
         int count = parent.getChildCount();
         for (int i = 0; i < count; i++) {
@@ -156,7 +242,7 @@ public final class GlassHelper {
     }
 
     private static void styleView(View view, Context context,
-                                  @Nullable Map<android.graphics.drawable.Drawable.ConstantState, GlassSpec> xmlGlass,
+                                  @Nullable Map<Drawable.ConstantState, GlassSpec> xmlGlass,
                                   boolean allowRuntimeGlass) {
         boolean bound = view.getTag(R.id.tag_glass_bound) != null;
 
@@ -165,12 +251,15 @@ public final class GlassHelper {
             if (spec == null && xmlGlass != null) {
                 Drawable bg = view.getBackground();
                 if (bg != null) {
-                    android.graphics.drawable.Drawable.ConstantState cs = bg.getConstantState();
+                    Drawable.ConstantState cs = bg.getConstantState();
                     if (cs != null) spec = xmlGlass.get(cs);
                 }
             }
             if (spec == null && isStandardButton(view)) {
                 spec = new GlassSpec(GlassDrawable.Variant.BUTTON, GlassDrawable.defaultCornerDp(GlassDrawable.Variant.BUTTON));
+            }
+            if (spec == null && isPlainEditTextOrSpinner(view)) {
+                spec = new GlassSpec(GlassDrawable.Variant.ROW, 16f);
             }
             if (spec != null) {
                 GlassDrawable glass = new GlassDrawable(context, spec.variant, spec.radiusDp);
@@ -179,7 +268,7 @@ public final class GlassHelper {
             }
         }
 
-        if (!bound && allowRuntimeGlass) {
+        if (!bound) {
             // Upgrade leftover solid dark backgrounds to translucent neutral glass tints.
             Drawable bg = view.getBackground();
             if (bg instanceof ColorDrawable) {
@@ -193,6 +282,17 @@ public final class GlassHelper {
             }
         }
 
+        if (!allowRuntimeGlass && (view instanceof Button || view instanceof ToggleButton)
+                && !(view instanceof CompoundButton)) {
+            if (view.getTag(R.id.tag_glass_dialog_btn) == null && isDialogActionOrStandardButton(view)) {
+                view.setTag(R.id.tag_glass_dialog_btn, Boolean.TRUE);
+                int pl = view.getPaddingLeft(), pt = view.getPaddingTop();
+                int pr = view.getPaddingRight(), pb = view.getPaddingBottom();
+                view.setBackgroundResource(R.drawable.glass_button);
+                view.setPadding(pl, pt, pr, pb);
+            }
+        }
+
         if ((view instanceof Button || view instanceof ImageButton || view instanceof CompoundButton
                 || view instanceof SeekBar) && view.getTag(R.id.tag_glass_press_anim) == null) {
             attachPressAnimation(view);
@@ -201,41 +301,65 @@ public final class GlassHelper {
 
     private static boolean isStandardButton(View view) {
         if (!(view instanceof Button)) return false;
-        if (view instanceof CompoundButton) return false;
+        if (view instanceof CheckBox) return false;
+        if (view instanceof CompoundButton && !(view instanceof ToggleButton)) return false;
         String className = view.getClass().getName();
-        // MineButton / LauncherMenuButton and third party custom buttons style themselves.
         if (className.startsWith("com.kdt.mcgui.MineButton")
                 || className.startsWith("com.kdt.mcgui.LauncherMenuButton")) return false;
         if (!(className.equals("androidx.appcompat.widget.AppCompatButton")
-                || className.equals("android.widget.Button"))) return false;
+                || className.equals("android.widget.Button")
+                || className.equals("android.widget.ToggleButton")
+                || className.equals("androidx.appcompat.widget.AppCompatToggleButton"))) return false;
         Drawable bg = view.getBackground();
-        if (bg == null || bg instanceof ColorDrawable || bg instanceof RippleDrawable) return false;
+        if (bg instanceof ColorDrawable || bg instanceof RippleDrawable) return false;
         return true;
     }
 
-    private static Map<android.graphics.drawable.Drawable.ConstantState, GlassSpec> buildXmlGlassMap(Context context) {
-        Map<android.graphics.drawable.Drawable.ConstantState, GlassSpec> map = new HashMap<>();
+    private static boolean isDialogActionOrStandardButton(View view) {
+        Drawable bg = view.getBackground();
+        return bg == null || bg instanceof RippleDrawable;
+    }
+
+    private static boolean isPlainEditTextOrSpinner(View view) {
+        if (view instanceof EditText) {
+            String className = view.getClass().getName();
+            if (className.startsWith("com.kdt.mcgui.MineEditText")) return false;
+            Drawable bg = view.getBackground();
+            return bg != null && !(bg instanceof ColorDrawable) && !(bg instanceof GlassDrawable);
+        }
+        if (view instanceof Spinner) {
+            String className = view.getClass().getName();
+            if (className.startsWith("com.kdt.mcgui.AccountSpinner")) return false;
+            Drawable bg = view.getBackground();
+            return bg != null && !(bg instanceof ColorDrawable) && !(bg instanceof GlassDrawable);
+        }
+        return false;
+    }
+
+    private static Map<Drawable.ConstantState, GlassSpec> buildXmlGlassMap(Context context) {
+        Map<Drawable.ConstantState, GlassSpec> map = new HashMap<>();
         Resources res = context.getResources();
         Resources.Theme theme = context.getTheme();
-        Drawable.ConstantState bg = null;
         addSpec(map, res, theme, R.drawable.glass_panel, GlassDrawable.Variant.PANEL, 24f);
-        addSpec(map, res, theme, R.drawable.glass_card, GlassDrawable.Variant.CARD, 22f);
-        addSpec(map, res, theme, R.drawable.background_card, GlassDrawable.Variant.CARD, 24f);
-        addSpec(map, res, theme, R.drawable.background_overlay, GlassDrawable.Variant.CARD, 22f);
+        addSpec(map, res, theme, R.drawable.glass_card, GlassDrawable.Variant.CARD, 20f);
+        addSpec(map, res, theme, R.drawable.background_card, GlassDrawable.Variant.CARD, 22f);
+        addSpec(map, res, theme, R.drawable.background_overlay, GlassDrawable.Variant.CARD, 20f);
         addSpec(map, res, theme, R.drawable.background_control_editor, GlassDrawable.Variant.PANEL, 24f);
         addSpec(map, res, theme, R.drawable.menu_background, GlassDrawable.Variant.PANEL, 24f);
-        addSpec(map, res, theme, R.drawable.glass_button, GlassDrawable.Variant.BUTTON, 26f);
-        addSpec(map, res, theme, R.drawable.glass_menu_item, GlassDrawable.Variant.MENU_ITEM, 22f);
-        addSpec(map, res, theme, R.drawable.glass_preference, GlassDrawable.Variant.ROW, 18f);
-        addSpec(map, res, theme, R.drawable.glass_icon_button, GlassDrawable.Variant.ICON, 24f);
-        addSpec(map, res, theme, R.drawable.glass_spinner, GlassDrawable.Variant.ROW, 20f);
-        addSpec(map, res, theme, R.drawable.background_line, GlassDrawable.Variant.ROW, 18f);
-        addSpec(map, res, theme, R.drawable.mine_button_background, GlassDrawable.Variant.PRIMARY, 30f);
-        addSpec(map, res, theme, R.drawable.background_icon_edit, GlassDrawable.Variant.ICON, 16f);
+        addSpec(map, res, theme, R.drawable.glass_button, GlassDrawable.Variant.BUTTON, 20f);
+        addSpec(map, res, theme, R.drawable.button_flat, GlassDrawable.Variant.BUTTON, 20f);
+        addSpec(map, res, theme, R.drawable.button_flat_toggle, GlassDrawable.Variant.BUTTON, 20f);
+        addSpec(map, res, theme, R.drawable.glass_menu_item, GlassDrawable.Variant.MENU_ITEM, 18f);
+        addSpec(map, res, theme, R.drawable.glass_preference, GlassDrawable.Variant.ROW, 16f);
+        addSpec(map, res, theme, R.drawable.glass_icon_button, GlassDrawable.Variant.ICON, 22f);
+        addSpec(map, res, theme, R.drawable.glass_spinner, GlassDrawable.Variant.ROW, 16f);
+        addSpec(map, res, theme, R.drawable.background_line, GlassDrawable.Variant.ROW, 16f);
+        addSpec(map, res, theme, R.drawable.mine_button_background, GlassDrawable.Variant.PRIMARY, 24f);
+        addSpec(map, res, theme, R.drawable.background_icon_edit, GlassDrawable.Variant.ICON, 14f);
         return map;
     }
 
-    private static void addSpec(Map<android.graphics.drawable.Drawable.ConstantState, GlassSpec> map,
+    private static void addSpec(Map<Drawable.ConstantState, GlassSpec> map,
                                 Resources res, Resources.Theme theme, int resId,
                                 GlassDrawable.Variant variant, float radiusDp) {
         try {
@@ -243,7 +367,7 @@ public final class GlassHelper {
             Drawable.ConstantState cs = d != null ? d.getConstantState() : null;
             if (cs != null) map.put(cs, new GlassSpec(variant, radiusDp));
         } catch (Throwable ignored) {
-            // Static XML fallback still renders translucent glass if a resource cannot load.
+            // Static XML fallback renders translucent glass if a resource cannot load.
         }
     }
 
@@ -285,6 +409,7 @@ public final class GlassHelper {
             case 0xFF131313:
             case 0xFF2A2A2A:
             case 0xFF464646:
+            case 0xFF555555:
                 return true;
             default:
                 return false;
@@ -327,9 +452,9 @@ public final class GlassHelper {
 
     private static float elevationFor(GlassDrawable.Variant variant) {
         switch (variant) {
-            case PRIMARY: return 10f;
-            case PANEL: return 8f;
-            case CARD: return 6f;
+            case PRIMARY: return 8f;
+            case PANEL: return 7f;
+            case CARD: return 5f;
             case BUTTON: return 4f;
             case MENU_ITEM: return 4f;
             case ICON: return 3f;
@@ -408,30 +533,21 @@ public final class GlassHelper {
                 switch (event.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
                         v.animate().cancel();
-                        v.animate().scaleX(isToggle ? 0.93f : 0.955f)
-                                .scaleY(isToggle ? 0.93f : 0.955f)
+                        v.animate().scaleX(isToggle ? 0.93f : 0.96f)
+                                .scaleY(isToggle ? 0.93f : 0.96f)
                                 .alpha(0.92f)
-                                .setDuration(110)
+                                .setDuration(105)
                                 .setInterpolator(PRESS_INTERPOLATOR)
                                 .withLayer()
                                 .start();
                         break;
                     case MotionEvent.ACTION_UP:
                         v.animate().cancel();
-                        if (isToggle) {
-                            // Swelling switch: springs past 1.0 and settles smoothly.
-                            v.animate().scaleX(1f).scaleY(1f).alpha(1f)
-                                    .setDuration(360)
-                                    .setInterpolator(SPRING_INTERPOLATOR)
-                                    .withLayer()
-                                    .start();
-                        } else {
-                            v.animate().scaleX(1f).scaleY(1f).alpha(1f)
-                                    .setDuration(340)
-                                    .setInterpolator(SPRING_INTERPOLATOR)
-                                    .withLayer()
-                                    .start();
-                        }
+                        v.animate().scaleX(1f).scaleY(1f).alpha(1f)
+                                .setDuration(isToggle ? 360 : 320)
+                                .setInterpolator(SPRING_INTERPOLATOR)
+                                .withLayer()
+                                .start();
                         break;
                     case MotionEvent.ACTION_CANCEL:
                         v.animate().cancel();
